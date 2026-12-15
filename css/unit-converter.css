@@ -1,0 +1,10 @@
+.uc-extra-tabs{display:flex;flex-basis:100%;flex-wrap:wrap;gap:8px}
+.uc-extra-tabs[hidden]{display:none}
+.uc-more-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:6px 14px;min-height:34px;border-radius:20px;font-size:13px;cursor:pointer}
+.uc-more-toggle svg{display:block;width:15px;height:15px;transition:transform .2s ease}
+.uc-more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.uc-more-toggle svg{transition:none}}
+
+.uc-extra-tabs:not([hidden]){max-height:240px;overflow-y:auto;overscroll-behavior:contain;padding:3px;box-sizing:border-box}
+.uc-unit-note{margin:10px 0 0;color:var(--text-secondary);font-size:12px;line-height:1.6}
+.uc-unit-note[hidden]{display:none}

@@ -1,0 +1,876 @@
+/* Extracted from home-01-视频提取音频.js (flVideoAudioStyles) */
+/* ===== 视频提取音频 - 美化上传区 ===== */
+.va-upload-area{
+  border:2px dashed rgba(99,102,241,0.25);
+  border-radius:var(--radius-lg);
+  padding:36px 20px 28px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s ease;
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  margin-bottom:16px;
+  position:relative;
+  overflow:hidden;
+}
+.va-upload-area::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 0%,var(--primary-bg),transparent 70%);
+  opacity:0;
+  transition:opacity 0.2s;
+  pointer-events:none;
+}
+.va-upload-area:hover{
+  border-color:var(--primary);
+  background:var(--primary-bg);
+  transform:translateY(-1px);
+  box-shadow:0 4px 16px rgba(99,102,241,0.12);
+}
+.va-upload-area:hover::before{opacity:1;}
+.va-upload-area.dragover{
+  border-color:var(--primary);
+  background:var(--primary-bg);
+  transform:scale(1.02);
+  box-shadow:0 8px 24px rgba(99,102,241,0.18);
+}
+.va-upload-area.dragover::before{opacity:1;}
+.va-upload-icon{
+  font-size:44px;
+  margin-bottom:12px;
+  line-height:1;
+  transition:transform 0.2s;
+}
+.va-upload-area:hover .va-upload-icon{
+  transform:scale(1.1);
+}
+.va-upload-text{
+  font-size:15px;
+  font-weight:600;
+  color:var(--text-main);
+  margin-bottom:6px;
+}
+.va-upload-text .va-upload-highlight{
+  color:var(--primary);
+}
+.va-upload-hint{
+  font-size:12px;
+  color:var(--text-secondary);
+}
+.va-file-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:20px;
+  background:var(--primary);
+  color:#fff;
+  font-size:13px;
+  font-weight:500;
+  margin-top:12px;
+  box-shadow:0 2px 8px rgba(99,102,241,0.3);
+  max-width:100%;
+}
+.va-file-chip .va-chip-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:200px;
+}
+.va-file-chip .va-chip-size{
+  opacity:0.8;
+  font-size:11px;
+}
+/* 格式选择器 */
+.va-format-group{
+  margin-bottom:16px;
+}
+.va-format-label{
+  font-size:13px;
+  color:var(--text-secondary);
+  margin-bottom:8px;
+  font-weight:500;
+}
+.va-format-btns{
+  display:flex;
+  gap:8px;
+}
+.va-format-btn{
+  flex:1;
+  padding:10px;
+  border:1px solid rgba(99,102,241,0.2);
+  border-radius:var(--radius-md);
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--text-secondary);
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.va-format-btn.active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
+  box-shadow:0 2px 8px rgba(99,102,241,0.3);
+}
+.va-format-btn:active{
+  transform:scale(0.97);
+}
+.va-mp3-options{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  padding:10px 14px;
+  border-radius:var(--radius-md);
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(99,102,241,0.1);
+}
+.va-mp3-label{
+  font-size:13px;
+  color:var(--text-secondary);
+  font-weight:500;
+  flex-shrink:0;
+}
+.va-mp3-select{
+  flex:1;
+  padding:6px 10px;
+  border:1px solid var(--border-color);
+  border-radius:8px;
+  background:var(--bg-input);
+  color:var(--text-main);
+  font-size:13px;
+  outline:none;
+}
+
+/* Extracted from home-19-扫码识别.js (flMovedStyle1) */
+/* 扫码识别页面样式 */
+.page-scanner{display:none}
+.scanner-container{max-width:560px;margin:0 auto;padding:0 8px}
+.scanner-tabs{display:flex;gap:8px;margin-bottom:16px}
+.scanner-tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-input);color:var(--text-secondary);cursor:pointer;font-size:14px;transition:all .15s}
+.scanner-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.scanner-actions{display:flex;gap:8px;margin-top:12px}
+.scanner-hint{font-size:12px;color:var(--text-placeholder);text-align:center;margin-top:8px}
+.upload-area{border:2px dashed var(--border-color);border-radius:12px;padding:40px 20px;text-align:center;cursor:pointer;transition:border-color .15s;background:var(--bg-input)}
+.upload-area:hover{border-color:var(--primary)}
+.upload-area.dragover{border-color:var(--primary);background:var(--primary-bg)}
+.scanner-result{margin-top:16px;padding:16px;border-radius:12px;background:var(--bg-input);border:1px solid var(--border-color)}
+.result-label{font-size:12px;color:var(--text-secondary);margin-bottom:8px}
+.result-content{font-size:15px;color:var(--text-main);word-break:break-all;line-height:1.6;margin-bottom:12px;padding:10px;background:var(--bg-card);border-radius:8px}
+.result-actions{display:flex;gap:8px}
+.scanner-history{margin-top:20px}
+.scanner-history label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px}
+
+/* Extracted from home-20-汇率换算.js (flMovedStyle1) */
+/* 汇率换算页面专属样式 */
+.page-currency{display:none}
+/* 交换和立即换算共用 qr-btn 及全站按钮材质。 */
+.currency-swap-row{display:flex;justify-content:center;margin:0 0 14px;}
+.currency-swap{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;user-select:none;}
+.result-arrow{font-size:20px;color:var(--primary);margin:8px 0}
+.result-to{font-size:28px;font-weight:bold;color:var(--primary);word-break:break-all}
+.result-rate{font-size:12px;color:var(--text-placeholder);margin-top:12px}
+
+/* Extracted from home-21-IP-查询.js (flIpLookupStyles) */
+/* IP 查询页面样式 */
+.page-iplookup{display:none}
+.ip-info{margin-top:12px;text-align:left}
+.ip-info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-color);font-size:14px}
+.ip-info-row:last-child{border-bottom:none}
+.ip-info-row .label{color:var(--text-secondary)}
+.ip-info-row .value{color:var(--text-main);font-weight:500;text-align:right;word-break:break-all;margin-left:12px}
+
+/* Extracted from home-22-域名解析.js (flDnsLookupStyles) */
+/* 域名解析页面样式 */
+.page-dnsquery{display:none}
+.dns-section{margin-bottom:16px}
+.dns-section-title{font-size:14px;font-weight:600;color:var(--primary);margin-bottom:8px}
+.dns-item{display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg-input);border-radius:8px;margin-bottom:6px;}
+.dns-item .ip{font-family:monospace;font-size:14px;color:var(--text-main);word-break:break-all}
+.dns-item .ttl{font-size:12px;color:var(--text-placeholder);margin-left:12px;white-space:nowrap}
+.dns-item .lookup-btn{margin-left:8px;padding:4px 10px;font-size:12px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--primary);cursor:pointer;white-space:nowrap}
+.dns-empty{padding:20px;text-align:center;color:var(--text-placeholder);font-size:13px}
+
+/* Extracted from home-23-天气查询.js (flWeatherStyles) */
+/* 天气查询页面样式 */
+.page-weather{display:none}
+.weather-main{text-align:center;padding:20px 0;}
+.weather-icon{font-size:64px;margin-bottom:8px;}
+.weather-temp{font-size:48px;font-weight:700;color:var(--text-main);}
+.weather-desc{font-size:16px;color:var(--text-secondary);margin-top:4px;}
+.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;}
+.weather-card{background:var(--bg-input);border-radius:10px;padding:14px;text-align:center;}
+.weather-card .label{font-size:12px;color:var(--text-placeholder);}
+.weather-card .value{font-size:18px;font-weight:600;color:var(--text-main);margin-top:4px;}
+
+/* Extracted from home-tool-form-styles.js (flMovedStyle1) */
+/* 汇率、IP、域名等工具共用表单布局 */
+.currency-container{max-width:480px;margin:0 auto;padding:0 8px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.currency-row{margin-bottom:14px}
+.currency-row label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.currency-row input,.currency-row select{
+  width:100%;padding:12px;border-radius:10px;
+  font-size:16px;color:var(--text-main);box-sizing:border-box;
+}
+.currency-result{
+  margin-top:20px;padding:20px;border-radius:12px;background:var(--bg-input);
+  border:1px solid var(--border-color);text-align:center;
+}
+.result-from{font-size:16px;color:var(--text-secondary)}
+.currency-source{
+  margin-top:16px;text-align:center;font-size:11px;color:var(--text-placeholder);
+}
+.currency-source a{color:var(--primary);text-decoration:none}
+
+/* Extracted from toolbox-11-百宝箱：抛硬币.js (flCoinPageStyles) */
+/* 抛硬币动画 */
+#pageCoinPage .coin-area{display:flex;flex-direction:column;align-items:center;gap:16px;margin:20px 0;}
+#pageCoinPage .coin{
+  width:100px;height:100px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:bold;color:#fff;
+  background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  box-shadow:0 8px 24px rgba(245,158,11,0.35);
+  transition:transform .6s ease;
+  perspective:600px;
+}
+#pageCoinPage .coin.flipping{animation:coinFlip 0.8s ease;}
+@keyframes coinFlip{
+  0%{transform:rotateY(0);}
+  50%{transform:rotateY(540deg) scale(1.1);}
+  100%{transform:rotateY(1080deg);}
+}
+#pageCoinPage .coin-stats{display:flex;gap:24px;font-size:14px;color:var(--text-secondary);}
+#pageCoinPage .coin-stats span b{color:var(--text-main);font-size:18px;}
+
+/* Extracted from toolbox-14-百宝箱：抽卡模拟器.js (flMovedStyle1) */
+/* ===== 抽卡模拟器 ===== */
+.gacha-result-area{margin:16px 0;min-height:100px;}
+.gacha-cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.gacha-card{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  width:80px;height:110px;border-radius:10px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;font-weight:bold;
+  border:2px solid;animation:gachaIn .4s ease backwards;
+}
+@keyframes gachaIn{from{opacity:0;transform:translateY(20px) scale(0.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gacha-card .g-icon{font-size:32px;}
+.gacha-card .g-level{font-size:14px;}
+.gacha-ssr{background:linear-gradient(135deg,#fef3c7,#fbbf24);border-color:#f59e0b;color:#92400e;box-shadow:0 0 16px rgba(251,191,36,0.5);}
+.gacha-sr{background:linear-gradient(135deg,#ede9fe,#a78bfa);border-color:#8b5cf6;color:#5b21b6;}
+.gacha-r{background:linear-gradient(135deg,#dbeafe,#60a5fa);border-color:#3b82f6;color:#1e40af;}
+.gacha-n{background:linear-gradient(135deg,#f1f5f9,#94a3b8);border-color:#64748b;color:#334155;}
+.gacha-stats{display:flex;gap:16px;justify-content:center;margin-top:12px;font-size:13px;color:var(--text-secondary);flex-wrap:wrap;}
+.gacha-stats span b{color:var(--text-main);}
+
+/* Extracted from toolbox-19-背包系统.js (flBackpackPageStyles) */
+/* 背包系统 */
+.bp-coins-bar{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:24px;background:linear-gradient(135deg,rgba(255,193,7,0.15),rgba(255,152,0,0.1));
+  border-radius:16px;margin-bottom:20px;border:1px solid rgba(255,193,7,0.3);
+}
+.bp-coins-bar .coin-icon{font-size:42px;}
+.bp-coins-bar .coin-num{font-size:32px;font-weight:700;color:var(--text-primary);}
+.bp-coins-bar .coin-label{font-size:13px;color:var(--text-secondary);}
+.bp-pinball-bar{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:20px;background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(99,102,241,0.1));
+  border-radius:16px;margin-bottom:20px;border:1px solid rgba(139,92,246,0.3);
+}
+.bp-pinball-bar .pinball-icon{font-size:36px;}
+.bp-pinball-bar .pinball-num{font-size:28px;font-weight:700;color:var(--text-primary);}
+.bp-pinball-bar .pinball-label{font-size:13px;color:var(--text-secondary);}
+.bp-hide-btn{
+  margin-left:auto;padding:4px 12px;border-radius:8px;
+  background:rgba(100,116,139,0.1);border:1px solid rgba(100,116,139,0.2);
+  color:var(--text-secondary);font-size:12px;cursor:pointer;transition:all .15s;
+}
+.bp-hide-btn:hover{background:rgba(100,116,139,0.2);}
+.bp-hide-btn.showing{
+  background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.3);
+  color:#16a34a;
+}
+.bp-hide-btn.showing:hover{background:rgba(34,197,94,0.25);}
+.bp-hide-tip{
+  text-align:center;padding:16px;color:var(--text-secondary);
+  font-size:13px;
+}
+.bp-section{margin-bottom:24px;}
+.bp-section h4{margin:0 0 12px 0;font-size:15px;}
+.bp-cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.bp-cat-tab{
+  padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;
+  background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-secondary);
+  transition:all 0.2s;
+}
+.bp-cat-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.bp-cat-tab .count{margin-left:4px;opacity:0.8;}
+.bp-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;}
+.bp-card{
+  display:flex;flex-direction:column;align-items:center;padding:12px 8px;
+  border-radius:12px;background:var(--bg-input);border:1px solid var(--border-color);
+  transition:transform 0.2s;
+}
+.bp-card:hover{transform:translateY(-2px);}
+.bp-card .bp-icon{font-size:28px;margin-bottom:4px;}
+.bp-card .bp-name{font-size:11px;font-weight:600;}
+.bp-card .bp-time{font-size:10px;color:var(--text-placeholder);margin-top:2px;}
+.bp-card.ssr{border-color:#ffd700;background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(255,215,0,0.05));}
+.bp-card.sr{border-color:#c77dff;background:linear-gradient(135deg,rgba(199,125,255,0.15),rgba(199,125,255,0.05));}
+.bp-card.r{border-color:#4dabf7;background:linear-gradient(135deg,rgba(77,171,247,0.15),rgba(77,171,247,0.05));}
+.bp-card.n{border-color:var(--border-color);}
+/* 塔罗牌收藏卡片 */
+.bp-tarot-card{
+  display:flex;flex-direction:column;align-items:center;padding:10px 6px;
+  border-radius:10px;background:linear-gradient(180deg,#fefce8,#fef9c3);
+  border:2px solid #ca8a04;cursor:pointer;transition:transform 0.2s;
+}
+.bp-tarot-card:hover{transform:translateY(-3px);}
+.bp-tarot-card.reversed{background:linear-gradient(180deg,#fce7f3,#fbcfe8);border-color:#db2777;}
+.bp-tarot-card .bt-num{font-size:10px;color:#a16207;font-weight:600;}
+.bp-tarot-card.reversed .bt-num{color:#be185d;}
+.bp-tarot-card .bt-icon{font-size:32px;margin:4px 0;line-height:1;}
+.bp-tarot-card.reversed .bt-icon{transform:rotate(180deg);}
+.bp-tarot-card .bt-name{font-size:11px;font-weight:bold;text-align:center;line-height:1.2;color:#713f12;}
+.bp-tarot-card.reversed .bt-name{color:#831843;}
+.bp-tarot-card .bt-orient{font-size:9px;margin-top:2px;padding:1px 6px;border-radius:8px;background:#ca8a04;color:#fff;}
+.bp-tarot-card.reversed .bt-orient{background:#db2777;}
+.bp-tarot-card .bt-time{font-size:9px;margin-top:4px;color:#a16207;opacity:0.7;}
+/* 符文收藏卡片 - 跟抽牌时一样的风格 */
+.bp-rune-card{
+  display:flex;flex-direction:column;align-items:center;padding:10px 6px;
+  border-radius:12px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;
+  border:2px solid;position:relative;overflow:hidden;
+}
+.bp-rune-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.bp-rune-card .br-symbol{font-size:34px;font-weight:bold;margin:4px 0;line-height:1;}
+.bp-rune-card .br-name{font-size:11px;font-weight:600;text-align:center;line-height:1.2;margin-top:2px;}
+.bp-rune-card .br-pos{font-size:9px;margin-top:2px;opacity:0.8;}
+.bp-rune-card .br-mode{font-size:9px;margin-top:4px;padding:1px 6px;border-radius:8px;color:#fff;}
+.bp-rune-card .br-time{font-size:9px;margin-top:3px;opacity:0.7;}
+/* 雷诺曼收藏卡片 - 紫色系 */
+.bp-lenormand-card{
+  display:flex;flex-direction:column;align-items:center;padding:10px 6px;
+  border-radius:10px;background:linear-gradient(180deg,#faf5ff,#f3e8ff);
+  border:2px solid #8b5cf6;cursor:pointer;transition:transform 0.2s;
+}
+.bp-lenormand-card:hover{transform:translateY(-3px);}
+.bp-lenormand-card .bl-num{font-size:10px;color:#6d28d9;font-weight:600;}
+.bp-lenormand-card .bl-icon{font-size:32px;margin:4px 0;line-height:1;}
+.bp-lenormand-card .bl-name{font-size:11px;font-weight:bold;text-align:center;line-height:1.2;color:#4c1d95;}
+.bp-lenormand-card .bl-pos{font-size:9px;margin-top:2px;opacity:0.7;color:#6d28d9;}
+.bp-lenormand-card .bl-mode{font-size:9px;margin-top:4px;padding:1px 6px;border-radius:8px;background:#8b5cf6;color:#fff;}
+.bp-lenormand-card .bl-time{font-size:9px;margin-top:4px;color:#6d28d9;opacity:0.7;}
+/* 神谕卡收藏卡片 - 粉紫色系 */
+.bp-oracle-card{
+  display:flex;flex-direction:column;align-items:center;padding:12px 6px;
+  border-radius:10px;background:linear-gradient(180deg,#fdf4ff,#fae8ff);
+  border:2px solid #c084fc;cursor:pointer;transition:transform 0.2s;
+}
+.bp-oracle-card:hover{transform:translateY(-3px);}
+.bp-oracle-card .bo-icon{font-size:36px;margin:4px 0;line-height:1;}
+.bp-oracle-card .bo-name{font-size:12px;font-weight:bold;text-align:center;line-height:1.2;color:#7e22ce;margin-top:4px;}
+.bp-oracle-card .bo-kw{font-size:10px;margin-top:4px;color:#a855f7;font-style:italic;text-align:center;line-height:1.3;}
+.bp-oracle-card .bo-time{font-size:9px;margin-top:6px;color:#7e22ce;opacity:0.7;}
+/* 基博卡收藏卡片 - 红色系 */
+.bp-kipper-card{
+  display:flex;flex-direction:column;align-items:center;padding:10px 6px;
+  border-radius:10px;background:linear-gradient(180deg,#fef2f2,#fee2e2);
+  border:2px solid #ef4444;cursor:pointer;transition:transform 0.2s;
+}
+.bp-kipper-card:hover{transform:translateY(-3px);}
+.bp-kipper-card .bk-num{font-size:10px;color:#b91c1c;font-weight:600;}
+.bp-kipper-card .bk-icon{font-size:32px;margin:4px 0;line-height:1;}
+.bp-kipper-card .bk-name{font-size:11px;font-weight:bold;text-align:center;line-height:1.2;color:#991b1b;}
+.bp-kipper-card .bk-pos{font-size:9px;margin-top:2px;opacity:0.7;color:#b91c1c;}
+.bp-kipper-card .bk-mode{font-size:9px;margin-top:4px;padding:1px 6px;border-radius:8px;background:#ef4444;color:#fff;}
+.bp-kipper-card .bk-time{font-size:9px;margin-top:4px;color:#b91c1c;opacity:0.7;}
+/* 通用卡牌详情样式 */
+.cd-icon{font-size:64px;text-align:center;margin:10px 0;line-height:1;}
+.cd-name{font-size:20px;font-weight:bold;text-align:center;margin-bottom:8px;}
+.cd-meta{text-align:center;font-size:13px;color:#666;margin-bottom:16px;}
+.cd-section{margin-bottom:14px;}
+.cd-label{font-size:13px;font-weight:bold;color:var(--primary);margin-bottom:4px;}
+.cd-text{font-size:14px;line-height:1.7;color:#333;}
+.cd-count{display:inline-block;background:var(--primary);color:#fff;padding:2px 10px;border-radius:10px;font-size:12px;margin-left:8px;}
+/* 百宝箱卡片集齐进度 */
+.chest-progress{
+  font-size:10px;color:#7c3aed;font-weight:600;margin-top:6px;
+  background:rgba(139,92,246,0.12);padding:3px 10px;border-radius:10px;display:inline-block;
+}
+/* 多种颜色主题 */
+.bp-rune-card.rune-gold{background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#f59e0b;color:#92400e;}
+.bp-rune-card.rune-gold .br-mode{background:#f59e0b;}
+.bp-rune-card.rune-rose{background:linear-gradient(135deg,#fce7f3,#fbcfe8);border-color:#ec4899;color:#9d174d;}
+.bp-rune-card.rune-rose .br-mode{background:#ec4899;}
+.bp-rune-card.rune-sky{background:linear-gradient(135deg,#e0f2fe,#bae6fd);border-color:#0ea5e9;color:#0c4a6e;}
+.bp-rune-card.rune-sky .br-mode{background:#0ea5e9;}
+.bp-rune-card.rune-emerald{background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-color:#10b981;color:#064e3b;}
+.bp-rune-card.rune-emerald .br-mode{background:#10b981;}
+.bp-rune-card.rune-violet{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-color:#8b5cf6;color:#4c1d95;}
+.bp-rune-card.rune-violet .br-mode{background:#8b5cf6;}
+.bp-rune-card.rune-orange{background:linear-gradient(135deg,#ffedd5,#fed7aa);border-color:#f97316;color:#7c2d12;}
+.bp-rune-card.rune-orange .br-mode{background:#f97316;}
+.bp-rune-card.rune-teal{background:linear-gradient(135deg,#ccfbf1,#99f6e4);border-color:#14b8a6;color:#134e4a;}
+.bp-rune-card.rune-teal .br-mode{background:#14b8a6;}
+/* 弹窗样式 */
+.bp-modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  display:none;align-items:center;justify-content:center;padding:0;margin:0;
+  width:100vw;height:100vh;height:100dvh;top:0;left:0;right:0;bottom:0;
+}
+.bp-modal-overlay.show{display:flex;}
+.bp-modal-content{
+  position:relative;padding:0;
+  max-width:420px;width:90%;max-height:80vh;overflow:hidden;
+}
+.bp-modal-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;border-bottom:0;
+  font-weight:600;font-size:16px;
+}
+.bp-modal-close{
+  font-size:18px;cursor:pointer;
+  transition:all 0.2s;
+}
+.bp-modal-close:hover{color:var(--primary);}
+.bp-modal-body{padding:20px;max-height:60vh;overflow-y:auto;}
+.bp-modal-body .rune-detail-symbol{font-size:64px;text-align:center;margin-bottom:12px;line-height:1;}
+.bp-modal-body .rune-detail-name{font-size:20px;font-weight:bold;text-align:center;margin-bottom:4px;}
+.bp-modal-body .rune-detail-pos{font-size:13px;text-align:center;color:var(--text-secondary);margin-bottom:16px;}
+.bp-modal-body .rune-detail-section{margin-bottom:14px;}
+.bp-modal-body .rune-detail-label{font-size:12px;font-weight:600;color:var(--primary);margin-bottom:4px;}
+.bp-modal-body .rune-detail-text{font-size:14px;line-height:1.6;color:var(--text);}
+.bp-modal-body .rune-detail-time{font-size:12px;color:var(--text-placeholder);text-align:center;margin-top:16px;}
+.bp-stats-list{display:flex;flex-direction:column;gap:8px;}
+.bp-stat-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;border-radius:10px;background:var(--bg-input);
+}
+.bp-stat-row .game-name{font-size:13px;}
+.bp-stat-row .game-coins{font-size:14px;font-weight:600;color:#ffc107;}
+.bp-empty{text-align:center;padding:30px;color:var(--text-placeholder);font-size:13px;}
+@media(max-width:680px){
+  .bp-card-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:6px;}
+  .bp-card{padding:8px 4px;}
+  .bp-card .bp-icon{font-size:24px;}
+  .bp-card .bp-name{font-size:10px;}
+  .bp-section{margin-bottom:16px;}
+  .bp-section h4{font-size:14px;margin-bottom:8px;}
+  .bp-cat-tabs{gap:6px;}
+  .bp-cat-tab{padding:4px 10px;font-size:11px;}
+  .bp-stat-row{padding:6px 0;font-size:13px;}
+  .bp-modal-content{margin:16px 8px;max-height:85vh;}
+  .bp-modal-header{padding:14px 16px;}
+  .bp-modal-body{padding:16px;}
+  .cd-icon{font-size:48px;}
+  .cd-name{font-size:16px;}
+}
+@media(max-width:420px){
+  .bp-card-grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;}
+}
+
+/* Extracted from toolbox-55-符文占卜.js (flRuneStyles) */
+/* ===== 符文占卜 ===== */
+.rune-area{text-align:center;margin:20px 0;}
+.rune-mode-row{display:flex;gap:8px;justify-content:center;margin-bottom:16px;}
+.rune-mode-btn{
+  padding:6px 16px;border-radius:20px;border:1px solid var(--border-color);
+  background:var(--bg-input);color:var(--text-secondary);cursor:pointer;font-size:13px;
+  transition:all .15s;min-height:36px;
+}
+.rune-mode-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.rune-stones{display:flex;gap:16px;justify-content:center;margin:20px 0;flex-wrap:wrap;}
+.rune-stone{
+  width:80px;height:100px;border-radius:12px;cursor:pointer;
+  background:linear-gradient(135deg,#78716c,#44403c);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,0.2);
+  transition:all .3s;position:relative;transform-style:preserve-3d;
+}
+.rune-stone:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.25);}
+.rune-stone.flipped{transform:rotateY(180deg);}
+.rune-stone .stone-front,.rune-stone .stone-back{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backface-visibility:hidden;border-radius:12px;
+}
+.rune-stone .stone-front{background:linear-gradient(135deg,#78716c,#44403c);color:#a8a29e;font-size:28px;}
+.rune-stone .stone-back{
+  background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;
+  transform:rotateY(180deg);padding:8px;
+}
+/* 符文石多种颜色主题 */
+.rune-stone .stone-back.rune-gold{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;}
+.rune-stone .stone-back.rune-rose{background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#9d174d;}
+.rune-stone .stone-back.rune-sky{background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0c4a6e;}
+.rune-stone .stone-back.rune-emerald{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#064e3b;}
+.rune-stone .stone-back.rune-violet{background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#4c1d95;}
+.rune-stone .stone-back.rune-orange{background:linear-gradient(135deg,#ffedd5,#fed7aa);color:#7c2d12;}
+.rune-stone .stone-back.rune-teal{background:linear-gradient(135deg,#ccfbf1,#99f6e4);color:#134e4a;}
+.rune-stone .rune-symbol{font-size:32px;font-weight:bold;line-height:1;}
+.rune-stone .rune-name{font-size:11px;font-weight:600;margin-top:4px;}
+.rune-stone .rune-pos{font-size:10px;margin-top:2px;opacity:0.8;}
+.rune-interpretation{
+  margin:16px 0;padding:16px;border-radius:var(--radius-lg);
+  background:var(--bg-input);border:1px solid var(--border-color);text-align:left;
+}
+.rune-interpretation .ri-item{margin-bottom:12px;}
+.rune-interpretation .ri-item:last-child{margin-bottom:0;}
+.rune-interpretation .ri-label{font-size:12px;color:var(--text-secondary);font-weight:600;margin-bottom:4px;}
+.rune-interpretation .ri-name{font-size:15px;font-weight:600;color:var(--primary);}
+.rune-interpretation .ri-keywords{font-size:12px;color:var(--text-secondary);margin-top:2px;}
+.rune-interpretation .ri-meaning{font-size:13px;line-height:1.6;color:var(--text-main);margin-top:4px;}
+
+/* Extracted from toolbox-56-灵摆占卜.js (flPendulumStyles) */
+/* ===== 灵摆占卜 ===== */
+.pendulum-area{text-align:center;margin:20px 0;}
+.pendulum-setup{margin-bottom:20px;}
+.pendulum-stage{
+  position:relative;width:220px;height:300px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;
+}
+.pendulum-stand{
+  width:80px;height:10px;background:linear-gradient(180deg,#94a3b8,#64748b);
+  border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.2);
+  position:relative;
+}
+.pendulum-stand::before{
+  content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:16px;height:8px;background:linear-gradient(180deg,#64748b,#475569);
+  border-radius:0 0 4px 4px;
+}
+.pendulum-swing{
+  transform-origin:top center;
+  transition:transform 0.1s;
+}
+.pendulum-string{
+  width:2px;height:150px;margin:0 auto;
+  background:linear-gradient(180deg,#94a3b8,#64748b);
+}
+.pendulum-bob{
+  width:60px;height:75px;margin:0 auto;
+  background:radial-gradient(circle at 35% 25%,#fde68a,#f59e0b 45%,#b45309 80%);
+  border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+  box-shadow:0 10px 24px rgba(180,83,9,0.45), inset 0 -6px 12px rgba(0,0,0,0.25), inset 0 4px 8px rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  position:relative;
+}
+.pendulum-bob::before{
+  content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:14px;height:10px;background:linear-gradient(180deg,#94a3b8,#64748b);
+  border-radius:3px 3px 0 0;
+}
+.pendulum-result{
+  margin-top:20px;padding:16px;border-radius:var(--radius-lg);
+  background:linear-gradient(135deg,var(--primary-bg),transparent);
+  border:1px solid var(--border-color);min-height:60px;
+}
+.pendulum-result .pr-answer{font-size:24px;font-weight:bold;color:var(--primary);margin-bottom:6px;}
+.pendulum-result .pr-text{font-size:13px;line-height:1.6;color:var(--text-secondary);}
+.pendulum-swing.swing-cw{animation:swingCW 2.5s ease-in-out infinite;}
+.pendulum-swing.swing-ccw{animation:swingCCW 2.5s ease-in-out infinite;}
+.pendulum-swing.swing-h{animation:swingH 2s ease-in-out infinite;}
+.pendulum-swing.swing-v{animation:swingV 2s ease-in-out infinite;}
+@keyframes swingCW{0%,100%{transform:rotate(-28deg);}50%{transform:rotate(28deg);}}
+@keyframes swingCCW{0%,100%{transform:rotate(28deg);}50%{transform:rotate(-28deg);}}
+@keyframes swingH{0%,100%{transform:rotate(-18deg);}50%{transform:rotate(18deg);}}
+@keyframes swingV{0%,100%{transform:rotate(-6deg) translateY(0);}50%{transform:rotate(6deg) translateY(10px);}}
+
+/* Extracted from toolbox-58-天使神谕卡.js (flOracleCardStyles) */
+/* 神谕卡样式 */
+.oracle-card{
+  max-width:320px;margin:0 auto;padding:24px;border-radius:20px;
+  background:linear-gradient(135deg,#fdf4ff,#fae8ff);border:2px solid #c084fc;
+  box-shadow:0 10px 30px rgba(192,132,252,0.3);text-align:center;
+  animation:oracleIn 0.6s ease;
+}
+@keyframes oracleIn{from{opacity:0;transform:scale(0.8) rotate(-5deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+.oracle-card .oc-icon{font-size:64px;margin-bottom:12px;}
+.oracle-card .oc-name{font-size:22px;font-weight:bold;color:#7e22ce;margin-bottom:8px;}
+.oracle-card .oc-keyword{font-size:13px;color:#a855f7;margin-bottom:12px;font-style:italic;}
+.oracle-card .oc-message{font-size:14px;line-height:1.8;color:#581c87;text-align:left;
+  background:rgba(255,255,255,0.6);padding:14px;border-radius:12px;}
+.oracle-card .oc-action{font-size:13px;color:#7e22ce;margin-top:12px;font-weight:600;}
+
+/* Extracted from toolbox-67-新增工具：扭蛋机.js (capsuleRuleModalStyles) */
+#capsuleRuleModal > .modal-box{--modal-head-y:24px;--modal-head-x:24px;--modal-head-gap:16px;}
+
+/* Extracted from toolbox-73-数字命理学.js (flNumerologyStyles) */
+/* 数字命理学样式 */
+.numerology-result{max-width:500px;margin:0 auto;}
+.num-card{
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #3b82f6;
+  border-radius:16px;padding:20px;margin-bottom:12px;text-align:center;
+}
+.num-card .num-value{font-size:48px;font-weight:bold;color:#1d4ed8;line-height:1;}
+.num-card .num-name{font-size:16px;font-weight:600;color:#1e40af;margin-top:8px;}
+.num-card .num-keywords{font-size:13px;color:#3b82f6;margin-top:4px;}
+.num-card .num-meaning{font-size:13px;line-height:1.7;color:#1e3a8a;margin-top:10px;text-align:left;
+  background:rgba(255,255,255,0.6);padding:12px;border-radius:8px;}
+
+/* Extracted from toolbox-74-茶叶占卜.js (flTealeafStyles) */
+/* 茶叶占卜样式 */
+.tealeaf-result{max-width:400px;margin:0 auto;text-align:center;}
+.teacup-pattern{
+  width:200px;height:200px;margin:0 auto 16px;border-radius:50%;
+  background:radial-gradient(circle,#fef3c7 0%,#fde68a 60%,#f59e0b 100%);
+  display:flex;align-items:center;justify-content:center;font-size:64px;
+  box-shadow:inset 0 0 30px rgba(180,83,9,0.3),0 8px 24px rgba(0,0,0,0.15);
+  animation:teaIn 0.8s ease;
+}
+@keyframes teaIn{from{opacity:0;transform:scale(0.5);}to{opacity:1;transform:scale(1);}}
+.tealeaf-name{font-size:20px;font-weight:bold;color:#92400e;margin-bottom:8px;}
+.tealeaf-meaning{font-size:14px;line-height:1.8;color:#78350f;text-align:left;
+  background:linear-gradient(135deg,#fef3c7,#fde68a);padding:16px;border-radius:12px;}
+
+/* Extracted from toolbox-75-水晶球占卜.js (flCrystalballStyles) */
+/* 水晶球样式 */
+.crystalball-result{max-width:400px;margin:0 auto;text-align:center;}
+.crystal-vision{
+  width:180px;height:180px;margin:0 auto 16px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e0f2fe,#7dd3fc 40%,#0284c7 80%);
+  display:flex;align-items:center;justify-content:center;font-size:56px;
+  box-shadow:inset -10px -10px 30px rgba(0,0,0,0.2),0 0 40px rgba(14,165,233,0.4);
+  animation:crystalGlow 2s ease-in-out infinite;
+}
+@keyframes crystalGlow{0%,100%{box-shadow:inset -10px -10px 30px rgba(0,0,0,0.2),0 0 40px rgba(14,165,233,0.4);}50%{box-shadow:inset -10px -10px 30px rgba(0,0,0,0.2),0 0 60px rgba(14,165,233,0.6);}}
+.crystal-message{
+  background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px solid #38bdf8;
+  border-radius:16px;padding:20px;text-align:left;
+}
+.crystal-message .cm-title{font-size:16px;font-weight:600;color:#0369a1;margin-bottom:8px;}
+.crystal-message .cm-text{font-size:14px;line-height:1.8;color:#0c4a6e;}
+.crystal-message .cm-action{font-size:13px;color:#0284c7;margin-top:12px;font-style:italic;}
+
+/* Extracted from toolbox-92-1.-找不同-spotDiff.js (flSpotDiffStyles) */
+/* 找不同 */
+  .sd-wrap{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:8px auto;}
+  .sd-panel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:240px;}
+  .sd-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--bg-input);border-radius:10px;font-size:20px;cursor:pointer;transition:transform .1s;}
+  .sd-cell:active{transform:scale(.92);}
+  .sd-cell.sd-found{background:linear-gradient(135deg,#10b981,#34d399);}
+  .sd-cell.sd-wrong{background:linear-gradient(135deg,#ef4444,#f87171);}
+
+/* Extracted from toolbox-93-2.-消消乐-match3.js (flMatch3Styles) */
+/* 消消乐 */
+  .m3-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:380px;margin:16px auto;}
+  .m3-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--bg-input);border-radius:8px;font-size:20px;cursor:pointer;user-select:none;transition:background .1s;}
+  .m3-cell.m3-sel{outline:3px solid var(--primary);background:#fff;}
+  .m3-cell.m3-pop{animation:m3pop .28s ease forwards;}
+  @keyframes m3pop{0%{transform:scale(1);opacity:1;}60%{transform:scale(1.3);opacity:1;}100%{transform:scale(0);opacity:0;}}
+
+/* Extracted from toolbox-94-3.-打字通-typing.js (flTypingStyles) */
+/* 打字通 - 内部视图切换动画（跟随个性化设置） */
+  #tyCourseView,#tyLevelView,#tyPracticeView{
+    animation-name:var(--page-anim-name,pageAnimDefault);
+    animation-duration:var(--page-anim-duration,0.28s);
+    animation-timing-function:var(--page-anim-ease,ease);
+  }
+  .ty-course-svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:var(--primary);pointer-events:none;flex-shrink:0;overflow:visible;}
+  /* 打字通 - 课程选择 */
+  .ty-course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0;}
+  /* 背景、描边、圆角和阴影统一由 global.css 的卡片材质提供。 */
+  .ty-course-card{padding:18px;cursor:pointer;transition:all .2s ease;}
+  .ty-course-card .icon{font-size:32px;margin-bottom:8px;}
+  .ty-course-card .name{font-size:16px;font-weight:600;margin-bottom:4px;}
+  .ty-course-card .desc{font-size:12px;color:var(--text-placeholder);line-height:1.5;}
+  .ty-course-card .progress{height:4px;background:var(--border-color);border-radius:2px;margin-top:10px;overflow:hidden;}
+  .ty-course-card .progress-bar{height:100%;background:var(--primary);border-radius:2px;transition:width .3s;}
+  /* 手机端课程使用横向卡片，每行一项。 */
+  @media(max-width:600px){
+    .ty-course-grid{grid-template-columns:minmax(0,1fr);gap:12px;}
+    .ty-course-card{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"icon name" "icon desc" "icon progress";column-gap:14px;row-gap:4px;align-items:center;padding:16px;}
+    .ty-course-card .icon{grid-area:icon;align-self:center;justify-self:center;margin:0;font-size:30px;}
+    .ty-course-card .name{grid-area:name;min-width:0;margin:0;}
+    .ty-course-card .desc{grid-area:desc;min-width:0;overflow-wrap:anywhere;}
+    .ty-course-card .progress{grid-area:progress;min-width:0;width:100%;margin-top:4px;}
+  }
+  /* 打字通 - 关卡选择 */
+  .ty-level-list{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+  .ty-level-item{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:all .2s ease;}
+  .ty-level-item.locked{opacity:.5;cursor:not-allowed;}
+  .ty-level-item .lv-num{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;font-size:14px;}
+  .ty-level-item.locked .lv-num{background:var(--border-color);}
+  .ty-level-item .lv-info{flex:1;min-width:0;}
+  .ty-level-item .lv-name{font-size:14px;font-weight:500;}
+  .ty-level-item .lv-desc{font-size:12px;color:var(--text-placeholder);margin-top:2px;}
+  .ty-level-item .lv-stars{color:#f59e0b;font-size:14px;flex-shrink:0;}
+  /* 打字通 - 练习界面 */
+  .ty-practice-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+  .ty-practice-title{font-size:16px;font-weight:600;}
+  .ty-stats{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;}
+  .ty-stats .stat-item{display:flex;align-items:center;gap:4px;color:var(--text-placeholder);}
+  .ty-stats .stat-val{font-weight:600;color:var(--primary);}
+  .ty-text-display{background:var(--bg-input);border:1px solid var(--border-color);border-radius:14px;padding:20px 24px;margin:12px 0;min-height:100px;font-size:22px;line-height:2;letter-spacing:1px;word-break:break-all;user-select:none;}
+  .ty-text-display .char{position:relative;transition:all .1s;}
+  .ty-text-display .char.pending{color:var(--text-placeholder);}
+  .ty-text-display .char.correct{color:#10b981;}
+  .ty-text-display .char.wrong{color:#ef4444;background:rgba(239,68,68,.18);border-radius:4px;}
+  .ty-text-display .char.current{color:var(--primary);font-weight:700;}
+  .ty-text-display .char.current::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--primary);animation:tyblink 1s infinite;}
+  @keyframes tyblink{0%,100%{opacity:1;}50%{opacity:0;}}
+  /* 虚拟键盘 */
+  .ty-keyboard{background:var(--bg-input);border:1px solid var(--border-color);border-radius:14px;padding:14px;margin-top:12px;user-select:none;}
+  .ty-kb-row{display:flex;justify-content:center;gap:4px;margin-bottom:4px;}
+  .ty-kb-key{min-width:30px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;border:1px solid var(--border-color);background:#fff;transition:all .1s;position:relative;flex-shrink:0;}
+  .ty-kb-key.wide{min-width:48px;}
+  .ty-kb-key.xwide{min-width:64px;}
+  .ty-kb-key.space{min-width:180px;flex:1;max-width:280px;}
+  .ty-kb-key.f-lpinky{background:#fce7f3;border-color:#f9a8d4;}
+  .ty-kb-key.f-lring{background:#dbeafe;border-color:#93c5fd;}
+  .ty-kb-key.f-lmiddle{background:#d1fae5;border-color:#6ee7b7;}
+  .ty-kb-key.f-lindex{background:#ffedd5;border-color:#fdba74;}
+  .ty-kb-key.f-rindex{background:#fef9c3;border-color:#fde047;}
+  .ty-kb-key.f-rmiddle{background:#ede9fe;border-color:#c4b5fd;}
+  .ty-kb-key.f-rring{background:#fee2e2;border-color:#fca5a5;}
+  .ty-kb-key.f-rpinky{background:#f3f4f6;border-color:#d1d5db;}
+  .ty-kb-key.f-thumb{background:#e5e7eb;border-color:#9ca3af;}
+  .ty-kb-key.active{box-shadow:0 0 0 3px var(--primary),0 0 12px rgba(59,130,246,.5);transform:scale(1.12);z-index:2;}
+  .ty-kb-key.hit-correct{background:#10b981!important;color:#fff;border-color:#059669!important;}
+  .ty-kb-key.hit-wrong{background:#ef4444!important;color:#fff;border-color:#dc2626!important;animation:tyshake .3s;}
+  @keyframes tyshake{0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}75%{transform:translateX(3px);}}
+  /* 窄屏键盘按键位权重分配整行宽度，保留所有按键与指法颜色。 */
+  @media(max-width:768px){
+    #tyKeyboard{width:100%;max-width:100%;min-width:0;padding:10px 6px;}
+    #tyKeyboard .ty-kb-row{width:100%;min-width:0;gap:clamp(1px,.45vw,3px);}
+    #tyKeyboard .ty-kb-row:last-child{margin-bottom:0;}
+    #tyKeyboard .ty-kb-key{flex:var(--ty-key-weight,1) 1 0;min-width:0;max-width:none;height:clamp(26px,7vw,36px);padding:0;border-radius:4px;font-size:clamp(9px,2.5vw,12px);line-height:1;white-space:nowrap;overflow:hidden;}
+    #tyKeyboard .ty-kb-key.wide,#tyKeyboard .ty-kb-key.xwide{font-size:clamp(7px,1.9vw,11px);}
+    #tyKeyboard .ty-kb-key.active{transform:none;box-shadow:0 0 0 2px var(--primary),0 0 8px var(--primary-bg);}
+  }
+  /* 指法提示 */
+  .ty-finger-guide{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .ty-finger-guide .fg-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-placeholder);}
+  .ty-finger-guide .fg-dot{width:12px;height:12px;border-radius:3px;}
+  /* 结算操作：重来/下一关在同一行，返回固定在其下方。 */
+  #tyResultOverlay .ty-result-actions{display:flex;gap:10px;margin-top:8px;}
+  #tyResultOverlay .ty-result-actions .common-btn{flex:1;min-width:0;margin:0;}
+  #tyResultOverlay .ty-result-back{width:100%;margin:10px 0 0;}
+  /* 结果弹窗 */
+  .ty-result-overlay{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;z-index:1000;}
+  .ty-result-card{border-radius:26px;padding:32px;max-width:360px;width:90%;text-align:center;position:relative;}
+  .ty-result-close{position:absolute;top:12px;right:14px;}
+  .ty-result-card .result-icon{font-size:56px;margin-bottom:12px;}
+  .ty-result-card .result-title{font-size:22px;font-weight:700;margin-bottom:8px;}
+  .ty-result-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0;}
+  .ty-result-stats .rs-item{background:var(--bg-input);border-radius:12px;padding:14px;}
+  .ty-result-stats .rs-val{font-size:24px;font-weight:700;color:var(--primary);}
+  .ty-result-stats .rs-label{font-size:12px;color:var(--text-placeholder);margin-top:4px;}
+
+/* Extracted from toolbox-94-3.-打字通-typing.js (flTypingResultModalStyles) */
+/* 打字通结果弹窗样式，随打字通模块按需加载。 */
+.ty-result-overlay{animation:maskFadeIn 0.25s ease;background:rgba(37,42,76,.22) !important;backdrop-filter:var(--fl-modal-overlay-filter) !important;-webkit-backdrop-filter:var(--fl-modal-overlay-filter) !important;}
+.ty-result-overlay.closing{animation:maskFadeOut 0.2s ease forwards;}
+.ty-result-overlay.closing .ty-result-card{animation:modalOut 0.2s ease forwards;}
+.ty-result-card{animation:modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);}
+.ty-result-overlay > .ty-result-card{
+  position:relative;color:var(--text-main);
+  background:radial-gradient(ellipse at 8% 100%,var(--primary-bg),transparent 68%),linear-gradient(145deg,rgba(255,255,255,.97),rgba(248,247,255,.95)) !important;
+  border:1px solid rgba(255,255,255,.88) !important;border-radius:26px !important;
+  box-shadow:0 28px 80px rgba(34,39,75,.24),0 8px 24px var(--primary-bg),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  backdrop-filter:var(--fl-modal-panel-filter) !important;-webkit-backdrop-filter:var(--fl-modal-panel-filter) !important;
+}
+.ty-result-card .ty-result-close{
+  display:grid !important;place-items:center !important;flex:0 0 34px;width:34px !important;height:34px !important;
+  margin:0 !important;padding:0 !important;border:1px solid rgba(148,163,184,.16) !important;border-radius:12px !important;
+  color:var(--text-secondary) !important;background:rgba(255,255,255,.72) !important;font-size:16px !important;line-height:1 !important;
+}
+.ty-result-card .ty-result-close:hover{color:var(--primary) !important;background:var(--primary-bg) !important;}
+@media(max-width:600px){
+  .ty-result-overlay{padding:16px;--fl-modal-safe-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));height:100dvh;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));}
+  .ty-result-card{animation:modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);width:100% !important;max-width:92vw !important;min-width:0 !important;max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .ty-result-overlay > .ty-result-card{border-radius:22px !important;max-height:min(82dvh,var(--fl-modal-safe-height));}
+}
+@media(prefers-reduced-motion:reduce){.ty-result-overlay,.ty-result-card{animation:none !important;}}
+
+/* Extracted from toolbox-95-4.-连连看-linkGame.js (flLinkGameStyles) */
+/* 连连看 */
+  .lk-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:430px;margin:16px auto;position:relative;}
+  .lk-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--bg-input);border-radius:8px;font-size:22px;cursor:pointer;user-select:none;transition:background .1s;}
+  .lk-cell.lk-sel{outline:3px solid var(--primary);background:#fff;}
+  .lk-cell.lk-pop{background:linear-gradient(135deg,#10b981,#34d399);}
+
+/* Extracted from toolbox-chest-home.js (flMovedStyle1) */
+/* 占卜类紫色卡片 */
+.chest-card.gacha-highlight .title{color:#5b21b6;}
+.chest-card.gacha-highlight::after{
+  content:'✨';position:absolute;top:8px;left:10px;font-size:13px;opacity:0.9;
+}
+
+/* Extracted from toolbox-chest-home.js (flMovedMarkupStyle2) */
+/* 规则弹窗沿用版本查找弹窗的玻璃面板与窗口尺寸，规则正文独立滚动。 */
+#ruleModalMask > .rule-modal-box{
+  --fl-modal-top-gradient-layer:7;--fl-modal-top-gradient-height:104px;--fl-modal-top-gradient-radius:25px 25px 0 0;
+  position:relative;display:flex;flex-direction:column;
+  width:min(340px,calc(100vw - 40px)) !important;min-width:0 !important;max-width:340px !important;
+  height:min(80vh,760px);height:min(80dvh,760px);
+  max-height:min(80vh,760px) !important;max-height:min(80dvh,760px) !important;
+  padding:0 !important;overflow:hidden !important;color:var(--text-main);
+  background:radial-gradient(ellipse at 8% 100%,var(--primary-bg),transparent 68%),linear-gradient(145deg,rgba(255,255,255,.97),rgba(248,247,255,.95)) !important;border:1px solid rgba(255,255,255,.88) !important;
+  border-radius:26px !important;
+  box-shadow:0 28px 80px rgba(34,39,75,.24),0 8px 24px var(--primary-bg),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  backdrop-filter:var(--fl-modal-panel-filter) !important;
+  -webkit-backdrop-filter:var(--fl-modal-panel-filter) !important;
+}
+#ruleModalMask .rule-main-shell{
+  position:relative;z-index:1;isolation:isolate;display:flex;flex:1 1 auto;flex-direction:column;
+  min-height:0;overflow:hidden;border-radius:25px;background:transparent;
+}
+#ruleModalMask .rule-tabs{position:absolute;top:18px;left:22px;right:22px;z-index:8;flex:0 0 auto;width:auto;margin:0;}
+#ruleModalMask .rule-tabs .rule-tab{flex:1 1 0;min-width:0;min-height:42px;padding:7px 4px;font-size:12px;white-space:nowrap;}
+#ruleModalMask .rule-tabs .rule-tab.is-active{color:var(--text-main);}
+#ruleModalMask .rule-panels-viewport{
+  position:absolute;inset:0;z-index:1;min-height:0;height:auto;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  padding:96px 22px 92px;box-sizing:border-box;
+  background:transparent;
+  scrollbar-width:thin;scrollbar-color:var(--fl-scrollbar-thumb) transparent;-webkit-overflow-scrolling:touch;
+}
+#ruleModalMask .rule-panels-viewport::-webkit-scrollbar{width:7px;}
+#ruleModalMask .rule-panels-viewport::-webkit-scrollbar-track{background:transparent;}
+#ruleModalMask .rule-panels-viewport::-webkit-scrollbar-thumb{background:var(--fl-scrollbar-thumb);border:2px solid transparent;border-radius:99px;background-clip:padding-box;}
+.rule-tab-content{height:auto;overflow:visible;padding-bottom:0;box-sizing:border-box;}
+.rule-tab-content + .rule-tab-content{margin-top:0;padding-top:0;border-top:0;}
+.rule-modal-footer{position:absolute;z-index:6;left:22px;right:22px;bottom:16px;}
+.rule-confirm-btn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0;padding:10px 18px;border:1px solid var(--primary-bg);border-radius:14px;color:var(--primary);background:var(--primary-bg);box-shadow:0 3px 12px var(--primary-bg),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .12s ease,background .16s ease,width .12s ease,margin .12s ease,min-height .12s ease,font-size .12s ease;}
+.rule-confirm-btn:active{transform:none;opacity:1;}
+.rule-item{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:8px 4px;border-bottom:1px solid var(--border-color);font-size:13px;color:var(--text-secondary);line-height:1.4;}
+.rule-item:last-child{border-bottom:none;}
+.rule-item-title{display:flex;align-items:center;gap:8px;color:var(--text-main);font-size:14px;font-weight:600;line-height:1.35;}
+.rule-item-desc{padding-left:22px;font-size:13px;color:var(--text-secondary);line-height:1.45;overflow-wrap:anywhere;}
+.rule-icon{font-size:15px;flex-shrink:0;line-height:1;}
+
+/* Extracted from toolbox-divination-card-styles.js (flDivinationCardStyles) */
+/* 雷诺曼/基博卡 翻牌样式（复用塔罗牌） */
+.lenormand-card,.kipper-card{
+  width:110px;height:180px;cursor:pointer;position:relative;
+  transform-style:preserve-3d;transition:transform .6s;margin-bottom:24px;
+}
+.lenormand-card.flipped,.kipper-card.flipped{transform:rotateY(180deg);}
+.lenormand-card .lc-face,.kipper-card .kc-face{
+  position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,0.15);overflow:hidden;padding:10px 8px;text-align:center;
+}
+.lenormand-card .lc-back,.kipper-card .kc-back{
+  background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#c4b5fd;font-size:28px;
+}
+.lenormand-card .lc-front{
+  background:linear-gradient(180deg,#faf5ff,#f3e8ff);color:#5b21b6;
+  transform:rotateY(180deg);border:2px solid #8b5cf6;
+}
+.kipper-card .kc-front{
+  background:linear-gradient(180deg,#fef2f2,#fee2e2);color:#991b1b;
+  transform:rotateY(180deg);border:2px solid #ef4444;
+}
+.lenormand-card .lc-num,.kipper-card .kc-num{font-size:10px;font-weight:600;opacity:0.7;}
+.lenormand-card .lc-icon,.kipper-card .kc-icon{font-size:36px;margin:6px 0;line-height:1;}
+.lenormand-card .lc-name,.kipper-card .kc-name{font-size:13px;font-weight:bold;line-height:1.3;}
+.lenormand-card .lc-pos,.kipper-card .kc-pos{font-size:10px;margin-top:4px;opacity:0.7;}

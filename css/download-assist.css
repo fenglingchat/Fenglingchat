@@ -1,0 +1,22 @@
+.fl-download-assist .fl-da-wrap{max-width:980px;margin:0 auto;padding:0 24px 34px;}
+.fl-da-panel,.fl-da-option-card,.fl-da-note{border:1px solid color-mix(in srgb,var(--border-color) 76%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-card) 82%,transparent);box-shadow:0 12px 34px rgba(62,75,122,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+.fl-da-panel{padding:22px;}
+.fl-da-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px;}
+.fl-da-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:15px;background:var(--primary-bg);color:var(--primary);font-size:23px;}
+.fl-da-heading h4,.fl-da-options h4{margin:0;color:var(--text-main);font-size:17px;font-weight:700;}
+.fl-da-heading p{margin:5px 0 0;color:var(--text-secondary);font-size:13px;}
+.fl-da-url-label{display:block;margin:0 0 8px;color:var(--text-secondary);font-size:13px;font-weight:650;}
+.fl-download-assist .fl-da-url{width:100%;box-sizing:border-box;border:1px solid var(--border-color);border-radius:15px;background:var(--bg-input);color:var(--text-main);font:inherit;outline:none;}
+.fl-download-assist .fl-da-url{min-height:50px;padding:12px 15px;font-size:14px;}
+.fl-download-assist .fl-da-url:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent);}
+.fl-da-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:13px;}
+.fl-download-assist .fl-da-controls .common-btn{margin:0;min-height:40px;}
+.fl-download-assist .fl-da-open{background:var(--primary);color:#fff;}
+.fl-download-assist .fl-da-open:hover{filter:brightness(1.05);}
+.fl-download-assist .fl-da-controls button:disabled{opacity:.45;cursor:not-allowed;}
+.fl-da-status{min-height:19px;margin-top:9px;color:var(--text-secondary);font-size:12px;line-height:1.5;}
+.fl-da-status[data-kind="error"]{color:#e54875;}
+.fl-da-status[data-kind="success"]{color:var(--primary);}
+.fl-da-note{display:flex;gap:10px;margin-top:18px;padding:14px 16px;color:var(--text-secondary);font-size:12px;line-height:1.7;}
+.fl-da-note strong{flex:0 0 auto;color:var(--text-main);}
+@media(max-width:700px){.fl-download-assist .fl-da-wrap{padding:0 8px 24px;}.fl-da-panel{padding:16px;border-radius:19px;}.fl-da-controls>*{flex:1 1 auto;}.fl-da-note{flex-direction:column;gap:3px;}}

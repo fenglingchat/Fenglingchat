@@ -1,0 +1,105 @@
+.purine-wrap{margin:0 auto;padding:0 28px 32px;color:var(--text-main)}
+.purine-heading{padding:0;margin-bottom:0}.purine-intro{margin:0 0 16px;color:var(--text-secondary);font-size:14px;line-height:1.6}
+.purine-toolbar,.purine-guide,.purine-total{background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:20px}.purine-search{display:flex;align-items:center;gap:10px;border:1px solid var(--border-color);border-radius:13px;padding:0 14px;color:var(--primary);font-size:24px}.purine-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text-main);padding:14px 0;font-size:14px}.purine-selects{display:flex;gap:12px;margin-top:14px}.purine-selects label{flex:1;color:var(--text-secondary);font-size:12px}.purine-selects select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-card);color:var(--text-main)}
+.purine-list-head{display:flex;justify-content:space-between;color:var(--text-secondary);font-size:12px;margin:20px 3px 10px}.purine-foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.purine-food{display:flex;justify-content:space-between;gap:10px;padding:18px;border:1px solid var(--border-color);border-radius:18px;background:var(--bg-card)}.purine-food-cat{font-size:11px;color:var(--text-secondary)}.purine-food h3{font-size:15px;margin:8px 0 12px}.purine-badge{font-size:11px;border-radius:20px;padding:5px 9px;color:#15916a;background:rgba(16,185,129,.12)}.purine-badge.l1{color:#408a68}.purine-badge.l2{color:#c38219;background:rgba(245,158,11,.13)}.purine-badge.l3,.purine-badge.l4{color:#e05e57;background:rgba(239,68,68,.12)}.purine-food-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.purine-food-right strong{font-size:23px;color:var(--primary)}.purine-food-right small{font-size:10px;color:var(--text-secondary)}.purine-food-right button,.purine-add-more{margin-top:10px;border:0;border-radius:10px;padding:8px 12px;background:var(--primary);color:white;cursor:pointer;font-weight:600}
+.purine-total{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.purine-total span,.purine-total p,.purine-entry small{display:block;color:var(--text-secondary);font-size:12px}.purine-total strong{display:block;color:var(--primary);font-size:40px;margin-top:8px}.purine-total small{font-size:16px}.purine-total p{margin-bottom:0;line-height:1.6}.purine-plain{border:1px solid var(--border-color);border-radius:10px;background:transparent;color:var(--text-secondary);padding:9px;white-space:nowrap;cursor:pointer}.purine-intake{display:grid;gap:10px;margin:14px 0}.purine-entry{display:flex;align-items:center;gap:10px;padding:15px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:15px}.purine-entry>div{flex:1;min-width:0}.purine-entry small{margin-top:5px;line-height:1.5}.purine-entry label{white-space:nowrap;color:var(--text-secondary);font-size:13px}.purine-entry input{width:72px;padding:8px;border:1px solid var(--border-color);border-radius:9px;color:var(--text-main);background:var(--bg-card)}.purine-entry button{border:0;background:transparent;color:var(--text-secondary);font-size:22px;cursor:pointer}.purine-add-more{padding:12px 16px}.purine-empty{grid-column:1/-1;padding:32px;text-align:center;color:var(--text-secondary);background:var(--bg-card);border:1px dashed var(--border-color);border-radius:16px}.purine-hint{font-size:12px;color:var(--text-secondary);line-height:1.8;margin:18px 2px}.purine-guide{line-height:1.8}.purine-guide h2{margin-top:0}.purine-guide h3{margin:22px 0 4px}.purine-guide p{color:var(--text-secondary)}.purine-guide a{color:var(--primary)}
+@media(max-width:480px){.purine-wrap{padding:0 6px 32px}.purine-toolbar,.purine-guide,.purine-total{padding:16px}.purine-foods{grid-template-columns:1fr}.purine-entry input{width:58px}.purine-tabs .fl-segmented-option{font-size:12px;padding:8px 5px}}
+
+#pagePurine{padding-bottom:110px}
+.purine-dock .purine-tabs{width:100%;margin:0}
+.purine-dock .purine-count{font-size:11px;opacity:.8}
+
+.purine-picker-title{font-size:16px;font-weight:600;margin:24px 0 14px;color:var(--text-main)}
+@media (max-width:600px){
+  #pagePurine{padding-left:12px;padding-right:12px}
+  .purine-wrap{padding:0 2px 32px}
+  .purine-intro{font-size:13px;margin-bottom:12px}
+  .purine-toolbar,.purine-guide,.purine-total{padding:12px;border-radius:16px}
+  .purine-search{padding:0 10px;gap:7px;font-size:20px}
+  .purine-search input{padding:10px 0;font-size:14px}
+  .purine-selects{gap:8px;margin-top:10px}
+  .purine-selects label{min-width:0}
+  .purine-selects select{padding:8px;font-size:13px}
+  .purine-list-head{gap:4px 12px;flex-wrap:wrap;line-height:1.5;margin:14px 2px 8px}
+  .purine-list-head span{min-width:0}
+  .purine-foods{grid-template-columns:1fr;gap:8px}
+  .purine-food{padding:10px 12px;gap:8px;border-radius:14px;align-items:center}
+  .purine-food>div:first-child{min-width:0}
+  .purine-food-cat{font-size:10px;line-height:1.3}
+  .purine-food h3{font-size:14px;line-height:1.35;margin:3px 0 7px;overflow-wrap:anywhere}
+  .purine-badge{font-size:10px;line-height:1;padding:4px 7px}
+  .purine-food-right{flex:0 0 auto;gap:1px}
+  .purine-food-right strong{font-size:20px;line-height:1.2}
+  .purine-food-right small{font-size:10px;white-space:nowrap}
+  .purine-food-right button{margin-top:5px;min-height:40px;padding:6px 10px;font-size:12px}
+  .purine-total strong{font-size:30px}
+  .purine-entry{padding:10px;gap:6px}
+  .purine-entry input{width:58px}
+  .purine-hint{margin:12px 2px;font-size:11px}
+}
+
+.purine-badge.purine-badge-unknown{color:var(--text-secondary);background:var(--primary-bg)}
+
+.purine-guide-page{display:grid;gap:14px}
+.purine-guide-intro,.purine-guide-card,.purine-guide-sources{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:20px;color:var(--text-main)}
+.purine-guide-kicker{color:var(--primary);font-size:12px;font-weight:600}
+.purine-guide-intro h2{margin:6px 0 8px;font-size:21px}
+.purine-guide-intro p,.purine-guide-card p,.purine-guide-sources p{margin:0;color:var(--text-secondary);font-size:14px;line-height:1.8}
+.purine-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.purine-guide-card h3,.purine-guide-sources h3{display:flex;align-items:center;gap:7px;margin:0 0 12px;font-size:16px}
+.purine-guide-card p+p{margin-top:10px}
+.purine-guide-card ul{margin:0;padding:0 0 0 18px;color:var(--text-secondary);font-size:14px;line-height:1.75}
+.purine-guide-card li+li{margin-top:9px}.purine-guide-card li::marker{color:var(--primary)}.purine-guide-card strong{color:var(--text-main)}
+.purine-source-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.purine-source-links a{display:inline-flex;align-items:center;padding:8px 11px;border-radius:10px;background:var(--primary-bg);color:var(--primary);text-decoration:none;font-size:12px;line-height:1.4}
+.purine-source-links a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.purine-guide-sources .purine-guide-note{margin-top:16px;font-size:12px}
+@media(max-width:600px){.purine-guide-grid{grid-template-columns:1fr;gap:8px}.purine-guide-page{gap:8px}.purine-guide-intro,.purine-guide-card,.purine-guide-sources{padding:14px;border-radius:14px}.purine-guide-intro h2{font-size:18px}.purine-guide-card h3,.purine-guide-sources h3{font-size:15px;margin-bottom:9px}.purine-guide-card ul,.purine-guide-intro p,.purine-guide-card p,.purine-guide-sources p{font-size:13px}.purine-guide-card li+li{margin-top:7px}}
+
+/* 搜索框与首页复用同一层磨砂输入样式。 */
+#pagePurine .purine-search.search-box{box-sizing:border-box;min-width:0;min-height:48px;padding:3px 14px;gap:10px}
+#pagePurine .purine-search-icon{display:flex;align-items:center;justify-content:center;flex:0 0 19px;color:var(--text-placeholder)}
+#pagePurine .purine-search-icon svg{display:block;width:19px;height:19px}
+#pagePurine .purine-search input[type="search"]{flex:1;min-width:0;width:100%;padding:9px 0;font-size:14px;line-height:1.5;color:var(--text-main);background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:none!important}
+#pagePurine .purine-search input::placeholder{color:var(--text-placeholder);opacity:1}
+#pagePurine .purine-search:focus-within .purine-search-icon{color:var(--primary)}
+@media(max-width:600px){#pagePurine .purine-search.search-box{min-height:44px;padding:2px 12px;gap:8px}#pagePurine .purine-search-icon,#pagePurine .purine-search-icon svg{width:17px;height:17px}#pagePurine .purine-search-icon{flex-basis:17px}#pagePurine .purine-search input[type="search"]{font-size:14px}}
+
+.purine-data-note{margin:0 0 16px;padding:18px 20px;border:1px solid var(--border-color);border-radius:18px;background:var(--bg-card)}
+.purine-data-note-head{display:flex;align-items:flex-start;gap:11px}
+.purine-data-note-icon{display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--primary-bg);font-size:17px}
+.purine-data-note-head h2{margin:0 0 2px;color:var(--text-main);font-size:16px;line-height:1.5}
+.purine-data-note-head p{margin:0;color:var(--text-secondary);font-size:12px;line-height:1.6}
+.purine-data-note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:11px;margin-top:16px}
+.purine-data-note-grid>div{display:flex;align-items:baseline;gap:8px;min-width:0;color:var(--text-secondary);font-size:13px;line-height:1.6}
+.purine-data-note-grid strong{color:var(--text-main);white-space:nowrap;font-size:13px}
+.purine-data-note-foot{margin:15px 0 0;padding:9px 12px;border-radius:10px;color:var(--primary);background:var(--primary-bg);font-size:12px;line-height:1.6}
+@media(max-width:600px){.purine-data-note{margin-bottom:10px;padding:13px;border-radius:14px}.purine-data-note-grid{grid-template-columns:1fr;gap:7px;margin-top:12px}.purine-data-note-grid>div,.purine-data-note-grid strong{font-size:12px}.purine-data-note-foot{margin-top:12px;padding:8px 10px;font-size:11px}}
+@media (max-width:600px){
+  .purine-data-note-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  .purine-data-note-grid>div{display:block;line-height:1.45}
+  .purine-data-note-grid strong{display:block;margin-bottom:2px;white-space:normal}
+  .purine-data-note-grid span{display:block;font-size:11px}
+}
+
+.purine-data-note-head{cursor:pointer;list-style:none;align-items:center}
+.purine-data-note-head::-webkit-details-marker{display:none}
+.purine-data-note-head>div{flex:1;min-width:0}
+.purine-data-note-head:focus-visible{outline:2px solid var(--primary);outline-offset:5px;border-radius:8px}
+.purine-data-note-chevron{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;color:var(--text-secondary);font-size:22px;line-height:1;transition:transform .2s ease}
+.purine-data-note[open] .purine-data-note-chevron{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.purine-data-note-chevron{transition:none}}
+
+.purine-data-note-content{overflow:hidden;display:flow-root}
+.purine-data-note-chevron{width:34px;height:34px;flex-basis:34px;border:1px solid rgba(255,255,255,.65);border-radius:12px;background:var(--primary-bg);color:var(--primary);box-shadow:0 2px 8px rgba(30,41,59,.06),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .28s cubic-bezier(.22,.8,.25,1),background .2s ease,box-shadow .2s ease}
+.purine-data-note-chevron svg{width:18px;height:18px;display:block}
+.purine-data-note-head:hover .purine-data-note-chevron{box-shadow:0 4px 12px rgba(30,41,59,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+.purine-data-note[open].is-closing .purine-data-note-chevron{transform:rotate(0deg)}
+@media(prefers-reduced-motion:reduce){.purine-data-note-chevron{transition:none}}
+
+/* 嘌呤页面使用统一的单色线条图标。 */
+.purine-line-icon{width:19px;height:19px;display:inline-block;flex:0 0 auto;color:var(--primary)}
+.purine-heading h3{display:flex;align-items:center;gap:9px}
+.purine-heading h3 .purine-line-icon{width:22px;height:22px}
+.purine-data-note-icon .purine-line-icon{width:19px;height:19px}
+.purine-guide-card h3 .purine-line-icon,.purine-guide-sources h3 .purine-line-icon{width:19px;height:19px}

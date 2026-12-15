@@ -1,0 +1,6 @@
+.fl-mono-icon{position:relative;display:inline-flex;width:1em;height:1em;vertical-align:-.13em;align-items:center;justify-content:center;color:var(--primary,currentColor);line-height:1;pointer-events:none;flex:none}
+.fl-mono-icon .fl-mono-original{position:absolute;inset:0;opacity:0;white-space:nowrap;overflow:hidden}
+.fl-mono-icon svg{display:block;width:100%;height:100%;overflow:visible}
+html.mono-icons-disabled .fl-mono-icon{display:inline;width:auto;height:auto;vertical-align:baseline;line-height:inherit}
+html.mono-icons-disabled .fl-mono-icon .fl-mono-original{position:static;inset:auto;opacity:1;white-space:normal;overflow:visible}
+html.mono-icons-disabled .fl-mono-icon svg{display:none}

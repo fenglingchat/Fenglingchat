@@ -1,0 +1,34 @@
+/* 镜片只处理清晰的内容折射；边缘和透明材质由滑块本身绘制。 */
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens{
+  position:absolute;display:block;box-sizing:border-box;border:0;border-radius:999px;
+  overflow:hidden;visibility:hidden;pointer-events:none;z-index:1;
+  contain:paint;isolation:isolate;
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens.is-visible{visibility:visible;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-scene{
+  position:absolute;display:block;left:0;top:0;transform-origin:0 0;
+  pointer-events:none;will-change:transform;
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label{
+  position:absolute!important;display:flex!important;box-sizing:border-box;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  margin:0!important;padding:0!important;pointer-events:none!important;
+  transform:none!important;transition:none!important;mask:none!important;-webkit-mask:none!important;
+  color:var(--text-main);line-height:1.2;
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label .home-dock-icon{transform:scale(var(--dock-lens-icon-scale,1));transform-origin:center;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label .home-dock-text{transform:scale(var(--dock-lens-content-scale,1));transform-origin:center;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label .home-dock-icon{color:var(--primary);transition:none!important;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label .home-dock-text{color:var(--text-main);font-weight:700;transition:none!important;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label.is-source-active .home-dock-text{text-shadow:0 1px 0 rgba(255,255,255,.55);}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+/* 电脑端镜片出现时，镜片外的原图标保持普通颜色，镜片内仍使用主题色。 */
+@media(min-width:601px){
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion .fl-segmented-option .home-dock-icon{transition:none;}
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-dock-lens-active .fl-segmented-option .home-dock-icon{color:var(--text-secondary);}
+}
+@media(max-width:600px){
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label .home-dock-text{font-weight:600;}
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-label.is-source-active .home-dock-text{font-weight:700;}
+}
+@media(prefers-reduced-motion:reduce){:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-dock-lens-scene{will-change:auto;}}

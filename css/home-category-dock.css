@@ -1,0 +1,134 @@
+.home-category-dock{position:fixed;left:12px;right:12px;max-width:720px;margin-inline:auto;bottom:max(15px,env(safe-area-inset-bottom));z-index:90;box-sizing:border-box;isolation:isolate;}
+/* 按分类数量缩短少于四项的 dock；四项及以上保持最大可用宽度。 */
+.home-main-category-dock.is-short-dock{width:min(calc(100% - 28px),var(--dock-width-percent,100%));max-width:var(--dock-max-width,720px);}
+.home-category-dock::before{content:'';position:fixed;left:0;right:0;bottom:0;height:120px;pointer-events:none;z-index:-1;background:var(--fl-modal-header-background);backdrop-filter:var(--fl-modal-footer-filter);-webkit-backdrop-filter:var(--fl-modal-footer-filter);mask-image:var(--fl-modal-footer-mask);-webkit-mask-image:var(--fl-modal-footer-mask);}
+/* 从 dock 开始的触摸手势由滑块接管，避免先上滑时触发页面滚动。 */
+.home-category-dock,.home-category-dock .fl-segmented-control{touch-action:none;}
+.home-category-dock .fl-segmented-control{box-sizing:border-box;isolation:isolate;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.home-category-dock .fl-segmented-control::before{content:'';position:absolute;inset:-1px;z-index:0;pointer-events:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:color-mix(in srgb,var(--bg-card,#fff) 72%,transparent);backdrop-filter:blur(6px) saturate(150%);-webkit-backdrop-filter:blur(6px) saturate(150%);box-shadow:0 8px 28px rgba(30,41,59,.14),inset 0 1px 0 rgba(255,255,255,.6);transform:scale(1);transition:transform .42s cubic-bezier(.3,1.35,.55,1);}
+.home-category-dock .fl-segmented-control.is-dragging::before{transform:translateX(var(--dock-sway-x,0px)) scale(.96,.86);}
+.home-category-dock .fl-segmented-control .fl-segmented-thumb{z-index:1;}
+.home-category-dock .fl-segmented-control .fl-segmented-option{z-index:2;}
+.home-category-dock .fl-segmented-option{padding:8px 3px;font-size:clamp(12px,3vw,15px);white-space:nowrap;}
+.page-home{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));}
+
+.home-category-dock.is-pointer .fl-segmented-option:focus-visible{outline:none;}
+.home-category-dock .fl-segmented-thumb{
+  background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.06) 56%,rgba(255,255,255,.2)),color-mix(in srgb,var(--primary) 52%,transparent);
+  border-color:rgba(255,255,255,.72);
+  box-shadow:0 5px 14px rgba(30,41,59,.12),inset 0 1px 0 rgba(255,255,255,.82),inset 0 -2px 5px rgba(30,41,59,.06);
+  transition:translate .65s cubic-bezier(.3,1.35,.55,1),scale .38s cubic-bezier(.22,1,.36,1),background-color .2s ease;
+}
+.home-category-dock .fl-segmented-control.is-dragging:not(.is-moving) .fl-segmented-thumb{
+  transition:translate .65s cubic-bezier(.3,1.35,.55,1),scale .38s cubic-bezier(.22,1,.36,1),background-color .2s ease!important;
+}
+.home-category-dock .fl-segmented-control.is-dragging .fl-segmented-thumb{background-color:color-mix(in srgb,var(--primary) 32%,transparent);}
+.home-category-dock .fl-segmented-control.is-moving .fl-segmented-thumb{transition:translate .06s linear,scale .38s cubic-bezier(.22,1,.36,1),background-color .2s ease!important;}
+@media(prefers-reduced-motion:reduce){
+  .home-category-dock .fl-segmented-thumb,.home-category-dock .fl-segmented-control.is-dragging .fl-segmented-thumb,.home-category-dock .fl-segmented-control::before{transition:none!important;}
+}
+
+.home-category-dock .home-dock-label{display:inline-block;transform:scale(1);transition:transform .34s cubic-bezier(.25,1.3,.5,1);}
+.home-category-dock .fl-segmented-control.is-dragging .home-dock-label{transform:scale(.86);}
+.home-category-dock .fl-segmented-control.is-dragging .fl-segmented-option.is-active .home-dock-label{transform:scale(1);}
+@media(prefers-reduced-motion:reduce){.home-category-dock .home-dock-label{transition:none;}}
+
+@media(prefers-reduced-motion:reduce){.home-category-dock .fl-segmented-control.is-dragging::before{transform:scale(.96,.86);}}
+
+@media(max-width:600px){
+  .home-category-dock .fl-segmented-option{font-size:clamp(13px,4vw,15px);}
+  .home-category-dock .fl-segmented-control.is-dragging .home-dock-label{transform:scale(.94);}
+  .home-category-dock .fl-segmented-control.is-dragging .fl-segmented-option.is-active .home-dock-label{transform:scale(1);}
+}
+.home-category-dock.chest-category-dock #chestCategories{width:100%;margin:0;}
+.chest-category-dock .fl-segmented-control.is-dragging::before{transform:translateX(var(--liquid-sway-x,0px)) scale(.96,.86);}
+#pageChestHome{padding-bottom:110px;}
+@media(prefers-reduced-motion:reduce){.chest-category-dock .fl-segmented-control.is-dragging::before{transform:scale(.96,.86);}}
+
+.home-category-dock.is-exiting{pointer-events:none;}
+.home-category-dock::before{transition:opacity .3s ease;}
+.home-category-dock.is-exiting::before{opacity:0;}
+.home-category-dock.is-entering > .fl-segmented-control{animation:fl-dock-enter .8s cubic-bezier(.22,1,.36,1) both;}
+@keyframes fl-dock-enter{from{transform:translateY(calc(100% + max(15px,env(safe-area-inset-bottom,0px)) + 8px));}to{transform:translateY(0);}}
+.home-category-dock.is-exiting > .fl-segmented-control{animation:fl-dock-exit .3s ease-in forwards;}
+@keyframes fl-dock-exit{from{opacity:1;transform:scale(1);filter:blur(0);}to{opacity:0;transform:scale(1.05);filter:blur(5px);}}
+@media(prefers-reduced-motion:reduce){.home-category-dock::before{transition:none;}.home-category-dock.is-exiting > .fl-segmented-control,.home-category-dock.is-entering > .fl-segmented-control{animation:none;}}
+.hot-category-dock .fl-hot-segmented-control{width:100%;margin:0;}
+.hot-category-dock .fl-segmented-control.is-dragging::before{transform:translateX(var(--liquid-sway-x,0px)) scale(.96,.86);}
+#sectionHot{padding-bottom:110px;}
+@media(prefers-reduced-motion:reduce){.hot-category-dock .fl-segmented-control.is-dragging::before{transform:scale(.96,.86);}}
+
+/* 避免移动端拖动时嵌套毛玻璃滤镜反复合成，位置直接跟随手指。 */
+.home-category-dock .fl-segmented-control .fl-segmented-thumb{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.home-category-dock .fl-segmented-control.is-moving .fl-segmented-thumb{
+  transition:scale .38s cubic-bezier(.22,1,.36,1),background-color .2s ease!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-category-dock .fl-segmented-control.is-moving .fl-segmented-thumb{transition:none!important;}
+}
+
+/* 首页 iOS 风格分类 dock：大图标在上，小字在下，整体参与原有拖动反馈。 */
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl){padding:5px;border-radius:999px;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl)::before{border-radius:999px;}
+/* 电脑端让底座与缩短的滑块在两端留出同样的边距。 */
+@media(min-width:601px){:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl)::before{left:4px;right:4px;}}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-option{display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px 4px;border-radius:999px;line-height:1.2;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;pointer-events:none;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-icon{display:block;width:27px;height:27px;flex:none;pointer-events:none;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-text{display:block;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-option.is-active .home-dock-text{font-weight:700;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-thumb{border-radius:999px;}
+@media(max-width:600px){
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-option{min-height:60px;padding:6px 2px;}
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-icon{width:25px;height:25px;}
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-text{font-size:clamp(10px,2.8vw,11px);}
+  .home-main-category-dock{left:clamp(14px,4.8vw,30px);right:clamp(14px,4.8vw,30px);}
+  /* 为加宽后的滑块保留两侧留白，让静止时的底座包住滑块。 */
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl)::before{left:calc(-1px - var(--dock-edge-extension,3%));right:calc(-1px - var(--dock-edge-extension,3%));}
+}
+
+/* 与首页快捷按钮相近的轻玻璃材质：均匀透光、细亮边和柔和浅阴影。 */
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-thumb{background:transparent;border-color:transparent;box-shadow:none;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-thumb::before{
+  content:"";position:absolute;top:-2px;bottom:-2px;left:50%;width:calc(100% + 2px);transform:translateX(-50%);box-sizing:border-box;pointer-events:none;
+  border:1px solid rgba(255,255,255,.65);border-radius:999px;
+  background:color-mix(in srgb,var(--primary) 25%,rgba(255,255,255,.5));
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 3px 10px rgba(30,41,59,.08),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(30,41,59,.035);transition:background-color .2s ease,box-shadow .2s ease;
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-icon{transition:color .2s ease;}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-option.is-active .home-dock-icon{color:var(--primary);}
+@media(prefers-reduced-motion:reduce){:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .fl-segmented-thumb::before,:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl) .home-dock-icon{transition:none;}}
+
+/* 跟手弹簧负责位置和形变，避免 CSS 过渡重复插值产生拖影。 */
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion .fl-segmented-thumb,
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-dragging .fl-segmented-thumb,
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-moving .fl-segmented-thumb{
+  transition:none!important;scale:1;transform-origin:50% 50%;
+  will-change:translate,transform;background-color:transparent;
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion .fl-segmented-thumb::before{
+  box-shadow:0 calc(3px + var(--dock-liquid-pressure,0)*2px) calc(10px + var(--dock-liquid-pressure,0)*4px) rgba(30,41,59,.08),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(30,41,59,.035);
+  transition:background-color .26s ease,box-shadow .26s ease,border-color .26s ease,backdrop-filter .26s ease,-webkit-backdrop-filter .26s ease;
+}
+/* 按住或拖动时清除底色，透出后方内容，亮边与玻璃阴影继续勾勒轮廓。 */
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-dragging .fl-segmented-thumb::before,
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-glass-in-transit .fl-segmented-thumb::before{
+  background:transparent;
+  backdrop-filter:blur(.3px) saturate(115%);-webkit-backdrop-filter:blur(.3px) saturate(115%);
+  border-color:rgba(255,255,255,.9);
+  box-shadow:0 8px 18px rgba(30,41,59,.12),0 1px 3px rgba(30,41,59,.07),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(30,41,59,.12);
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-dragging::before,
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-glass-in-transit::before{
+  transform:translateX(var(--dock-sway-x,0px)) scale(.992,.97);
+}
+:is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-dragging .home-dock-label{transform:scale(1);}
+@media(prefers-reduced-motion:reduce){
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion .fl-segmented-thumb{transform:none!important;will-change:auto;}
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion .fl-segmented-thumb::before{transition:none;}
+  :is(#homeCategoryDock,#chestCategories,#purineDockControl,#hotDockControl).has-liquid-motion.is-dragging::before{transform:none;}
+}

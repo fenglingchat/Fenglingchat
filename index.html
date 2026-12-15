@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="hide-header-favorite-star">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7ff">
+<title>枫铃2026 - 工具箱</title>
+<link rel="icon" type="image/x-icon" href="https://fengling1314ovo.github.io/fl.ico">
+<link rel="stylesheet" href="./css/global.css?v=20261110-mystery-modal-v1">
+<link rel="stylesheet" href="./css/site-mono-icons.css?v=20261029-style-toggle">
+<link rel="stylesheet" href="./css/home-category-dock.css?v=20261109-dock-adaptive-width-v1">
+<link rel="stylesheet" href="./css/home-dock-lens.css?v=20261109-purine-hot-docks-v1">
+<link rel="stylesheet" href="./css/site-segmented-liquid.css?v=20261028-modals">
+<link rel="stylesheet" href="./css/card-reading.css?v=20261026-tarot-merge">
+<link rel="stylesheet" href="./css/audio-tool.css">
+<link rel="stylesheet" href="./css/tool-load-error.css">
+<link rel="stylesheet" href="./css/loading-animation.css">
+<link rel="stylesheet" href="./css/tool-pages.css?v=20261108-currency-swap-material-v1"><link rel="stylesheet" href="./css/new-tools.css?v=20261104-encqr-mobile-spacing-v1">
+<link rel="stylesheet" href="./css/chest-cozy-games.css?v=20261101-cozy-games-v5">
+<link rel="stylesheet" href="./css/unit-converter.css?v=20261028-54types">
+<link rel="stylesheet" href="./css/totp-authenticator.css?v=20261029-totp-v3">
+<link rel="stylesheet" href="./css/download-assist.css?v=20261029-download-assist-v3">
+<link rel="stylesheet" href="./css/image-tool.css?v=20261031-image-tool-v1">
+<link rel="stylesheet" href="./css/batch-rename.css?v=20261029-batch-rename-glass-v2">
+<link rel="stylesheet" href="./css/relative-calculator.css?v=20261029-kinship-v2">
+<link rel="stylesheet" href="./css/purine.css?v=20261109-purine-hot-docks-v1">
+</head>
+<body>
+
+<!-- 加载动画 -->
+<div id="flLoading" style="position:fixed;inset:0;background:var(--bg-card,#fff);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s ease;">
+  <div style="width:50px;height:50px;border:4px solid var(--border-color,#e5e7eb);border-top-color:var(--primary);border-radius:50%;animation:flSpin 0.8s linear infinite;margin-bottom:16px;"></div>
+  <div style="font-size:16px;font-weight:600;color:var(--primary);margin-bottom:12px;">枫铃工具箱</div>
+  <div style="width:160px;height:4px;background:var(--border-color,#e5e7eb);border-radius:2px;overflow:hidden;">
+    <div id="flLoadingBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:2px;transition:width .3s;"></div>
+  </div>
+  <div style="font-size:12px;color:var(--text-secondary,#9ca3af);margin-top:10px;">正在加载，请稍候...</div>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('flLoadingBar');
+  var loading = document.getElementById('flLoading');
+  var progress = 0;
+  // 模拟进度条
+  var timer = setInterval(function(){
+    progress += Math.random() * 15;
+    if (progress > 90) progress = 90;
+    bar.style.width = progress + '%';
+  }, 200);
+  // 页面全部加载完成
+  window.addEventListener('load', function(){
+    clearInterval(timer);
+    bar.style.width = '100%';
+    setTimeout(function(){
+      loading.style.opacity = '0';
+      setTimeout(function(){ loading.style.display = 'none'; }, 400);
+    }, 300);
+  });
+  // 兜底：1.2秒后强制关闭（不等待外部CDN）
+  setTimeout(function(){
+    clearInterval(timer);
+    bar.style.width = '100%';
+    loading.style.opacity = '0';
+    setTimeout(function(){ loading.style.display = 'none'; }, 400);
+  }, 1200);
+})();
+</script>
+
+<!-- Toast 容器 -->
+<div class="toast-container" id="toastContainer"></div>
+<div class="fl-script-download-notice" id="flScriptDownloadNotice" role="status" aria-live="polite">
+  <span class="fl-script-download-notice__spinner" aria-hidden="true"></span>
+  <span class="fl-script-download-notice__text"></span>
+</div>
+
+<!-- 顶栏渐进模糊启用确认 -->
+<div class="modal-mask" id="topbarProgressiveBlurConfirmModal" style="display:none;z-index:10002;">
+  <div class="modal-box topbar-progressive-confirm-box" role="dialog" aria-modal="true" aria-labelledby="topbarProgressiveBlurConfirmTitle">
+    <h4 id="topbarProgressiveBlurConfirmTitle">启用顶栏渐进模糊？</h4>
+    <p>开启后会关闭「顶栏模糊」和「地址栏」，隐藏面包屑，并将顶栏改为渐进模糊。确认继续吗？</p>
+    <div class="topbar-progressive-confirm-actions">
+      <button class="topbar-progressive-cancel" id="topbarProgressiveBlurCancel" type="button">取消</button>
+      <button class="topbar-progressive-confirm" id="topbarProgressiveBlurConfirm" type="button">确认</button>
+    </div>
+  </div>
+</div>
+<!-- 个性化弹窗蒙层 -->
+<div class="modal-mask fl-personal-modal-host" id="modalMask">
+  <div class="modal-box personal-modal-box" role="dialog" aria-modal="true" aria-labelledby="personalModalTitle">
+    <div class="personal-modal-scroll">
+      <div class="personal-modal-header">
+        <h4 id="personalModalTitle"><span aria-hidden="true">🎨</span> 个性化设置</h4>
+      </div>
+      <div class="personal-theme-label">主题色</div>
+      <div class="personal-theme-swatches">
+        <div class="color-btn active" data-p1="#6366f1" data-p2="#818cf8" style="background:linear-gradient(135deg,#6366f1,#818cf8);"></div>
+        <div class="color-btn" data-p1="#ec4899" data-p2="#f472b6" style="background:linear-gradient(135deg,#ec4899,#f472b6);"></div>
+        <div class="color-btn" data-p1="#10b981" data-p2="#34d399" style="background:linear-gradient(135deg,#10b981,#34d399);"></div>
+        <div class="color-btn" data-p1="#f97316" data-p2="#fb923c" style="background:linear-gradient(135deg,#f97316,#fb923c);"></div>
+        <div class="color-btn" data-p1="#ef4444" data-p2="#f87171" style="background:linear-gradient(135deg,#ef4444,#f87171);"></div>
+        <div class="color-btn" data-p1="#5ac8fa" data-p2="#7dd3fc" style="background:linear-gradient(135deg,#5ac8fa,#7dd3fc);"></div>
+        <div class="color-btn" data-p1="#14b8a6" data-p2="#2dd4bf" style="background:linear-gradient(135deg,#14b8a6,#2dd4bf);"></div>
+        <div class="color-btn" data-p1="#eab308" data-p2="#facc15" style="background:linear-gradient(135deg,#eab308,#facc15);"></div>
+      </div>
+
+      <section class="personal-setting-card bg-flow-card">
+        <div class="personal-setting-row bg-flow-heading" style="justify-content:space-between;">
+          <span class="personal-setting-title" style="margin:0;">🔊 音效</span>
+          <button class="fl-ios-switch" id="soundToggleBtn" type="button" role="switch" aria-checked="true" aria-label="音效" aria-controls="soundVolumeWrap"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <div class="bg-flow-panel is-open" id="soundVolumeWrap" aria-hidden="false">
+          <div class="bg-flow-panel-inner">
+            <div class="personal-setting-row">
+              <span class="personal-volume-label">音量</span>
+              <input type="range" id="soundVolume" min="0" max="100" value="15" oninput="setSoundVolume(this.value)">
+              <span class="personal-volume-value" id="soundVolumeText">15%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="personal-setting-card bg-flow-card">
+        <div class="personal-setting-row bg-flow-heading" style="justify-content:space-between;">
+          <h5 class="personal-setting-title" style="margin:0;">🎊 粒子效果</h5>
+          <button class="fl-ios-switch" id="festivalEffectToggle" type="button" role="switch" aria-checked="false" aria-label="粒子效果" aria-controls="festivalOptionsWrap"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <div class="bg-flow-panel" id="festivalOptionsWrap" aria-hidden="true" inert>
+          <div class="bg-flow-panel-inner">
+            <div class="personal-option-grid" id="festivalOptions" aria-disabled="true">
+              <button class="common-btn festival-btn" data-festival="snow" onclick="setFestival('snow')" disabled>❄️ 雪花</button>
+              <button class="common-btn festival-btn" data-festival="sakura" onclick="setFestival('sakura')" disabled>🌸 樱花</button>
+              <button class="common-btn festival-btn" data-festival="coin" onclick="setFestival('coin')" disabled>💰 金币</button>
+              <button class="common-btn festival-btn" data-festival="love" onclick="setFestival('love')" disabled>❤️ 爱心</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="personal-setting-card">
+        <h5 class="personal-setting-title">✨ 页面动画</h5>
+        <div class="personal-option-grid">
+          <button class="common-btn page-anim-btn active" data-anim="default" onclick="setPageAnim('default')">📄 默认</button>
+          <button class="common-btn page-anim-btn" data-anim="slide" onclick="setPageAnim('slide')">➡️ 滑入</button>
+          <button class="common-btn page-anim-btn" data-anim="zoom" onclick="setPageAnim('zoom')">🔍 放大</button>
+          <button class="common-btn page-anim-btn" data-anim="rotate" onclick="setPageAnim('rotate')">🔄 旋转</button>
+          <button class="common-btn page-anim-btn" data-anim="blur" onclick="setPageAnim('blur')">💫 模糊</button>
+        </div>
+      </section>
+
+      <section class="personal-setting-card bg-flow-card">
+        <div class="personal-setting-row bg-flow-heading" style="justify-content:space-between;">
+          <h5 class="personal-setting-title" style="margin:0;">🌊 背景流动</h5>
+          <button class="fl-ios-switch" id="bgFlowToggleBtn" type="button" role="switch" aria-checked="false" aria-label="背景流动" aria-controls="bgFlowSpeedWrap"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <div class="bg-flow-panel is-open" id="bgFlowSpeedWrap" aria-hidden="false">
+          <div class="bg-flow-panel-inner">
+            <div class="bg-flow-speed-heading"><label for="bgFlowSpeedRange">流动速度</label></div>
+            <div class="bg-flow-range-wrap">
+              <input id="bgFlowSpeedRange" type="range" min="1" max="5" step="0.01" value="2" aria-label="背景流动速度" aria-valuetext="2倍">
+            </div>
+            <div class="bg-flow-speed-labels" aria-hidden="true"><span data-speed="1">1x</span><span data-speed="2" class="is-active">2x</span><span data-speed="3">3x</span><span data-speed="4">4x</span><span data-speed="5">5x</span></div>
+          </div>
+        </div>
+      </section>
+
+      <h5 class="personal-setting-section-title">弹窗设置</h5>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">关闭渐进模糊</span><span class="personal-fav-setting-description">关闭弹窗底部的渐进模糊效果</span></span>
+          <button class="fl-ios-switch" id="modalProgressiveBlurDisableToggle" type="button" role="switch" aria-checked="false" aria-label="关闭渐进模糊"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">背景点击抖动</span><span class="personal-fav-setting-description">点击弹窗外背景时轻抖提示，弹窗不会关闭</span></span>
+          <button class="fl-ios-switch" id="modalBackdropShakeToggle" type="button" role="switch" aria-checked="true" aria-label="背景点击抖动"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+
+      <h5 class="personal-setting-section-title">顶栏设置</h5>
+      <section class="personal-setting-card bg-flow-card">
+        <div class="personal-setting-row bg-flow-heading" style="justify-content:space-between;">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">顶栏模糊</span><span class="personal-fav-setting-description">调节首页和二级页面顶栏的模糊强度</span></span>
+          <button class="fl-ios-switch" id="headerBlurToggle" type="button" role="switch" aria-checked="true" aria-label="顶栏模糊" aria-controls="headerBlurPanel"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <div class="bg-flow-panel is-open" id="headerBlurPanel" aria-hidden="false">
+          <div class="bg-flow-panel-inner">
+            <div class="bg-flow-speed-heading"><label for="headerBlurRange">模糊度</label><span id="headerBlurValue">4px</span></div>
+            <div class="bg-flow-range-wrap">
+              <input id="headerBlurRange" type="range" min="0" max="24" step="1" value="4" aria-label="顶栏模糊度" aria-valuetext="4px">
+            </div>
+            <div class="bg-flow-speed-labels" id="headerBlurLevels" aria-hidden="true"><span data-blur="0">0px</span><span data-blur="4" class="is-active">4px</span><span data-blur="12">12px</span><span data-blur="18">18px</span><span data-blur="24">24px</span></div>
+          </div>
+        </div>
+      
+      <div class="personal-fav-setting topbar-progressive-setting">
+        <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">顶栏渐进模糊</span><span class="personal-fav-setting-description">启用后隐藏面包屑，并将顶栏切换为渐进模糊</span></span>
+        <button class="fl-ios-switch" id="topbarProgressiveBlurToggle" type="button" role="switch" aria-checked="false" aria-label="顶栏渐进模糊"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+      </div>
+      </section>
+      <section class="personal-setting-card personal-fav-card personal-setting-group">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">首页时钟</span><span class="personal-fav-setting-description">在首页标题下方显示当前时间</span></span>
+          <button class="fl-ios-switch" id="homeClockToggle" type="button" role="switch" aria-checked="false" data-setting="clock_show" aria-label="首页时钟"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <div class="bg-flow-panel" id="millisecondsSettingPanel" aria-hidden="true" inert>
+          <div class="personal-fav-setting" id="millisecondsSettingRow">
+            <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">毫秒显示</span><span class="personal-fav-setting-description">时间后追加毫秒（需开启时钟）</span></span>
+            <button class="fl-ios-switch" id="millisecondsToggle" type="button" role="switch" aria-checked="false" data-setting="clock_ms" aria-label="毫秒显示"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">节假日提醒</span><span class="personal-fav-setting-description">时钟旁显示距离下一个法定节假日还有几天</span></span>
+          <button class="fl-ios-switch" id="holidayReminderToggle" type="button" role="switch" aria-checked="false" data-setting="show_holiday" aria-label="节假日提醒"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">显示页面左边的收藏按钮</span><span class="personal-fav-setting-description">点击或滑动右侧开关切换</span></span>
+          <button class="fl-ios-switch" id="headerFavShowToggle" type="button" role="switch" aria-checked="false" aria-label="显示页面左边的收藏按钮"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">返回显示上一级</span><span class="personal-fav-setting-description">开启后显示“返回首页”等上一级名称</span></span>
+          <button class="fl-ios-switch" id="backParentShowToggle" type="button" role="switch" aria-checked="false" aria-label="返回显示上一级"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <h5 class="personal-setting-section-title">地址栏设置</h5>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">地址栏防误触</span><span class="personal-fav-setting-description">点击面包屑后需确认跳转</span></span>
+          <button class="fl-ios-switch" id="breadcrumbGuardToggle" type="button" role="switch" aria-checked="true" aria-label="地址栏防误触"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">关闭地址栏</span><span class="personal-fav-setting-description">隐藏页面顶部的面包屑路径</span></span>
+          <button class="fl-ios-switch" id="addressBarHideToggle" type="button" role="switch" aria-checked="false" aria-label="关闭地址栏"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <h5 class="personal-setting-section-title">性能设置</h5>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">卡片材质</span><span class="personal-fav-setting-description">关闭后各页卡片及首页搜索和快捷入口变透明</span></span>
+          <button class="fl-ios-switch" id="cardMaterialToggle" type="button" role="switch" aria-checked="true" aria-label="卡片材质"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <h5 class="personal-setting-section-title">其他设置</h5>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">卡片显示说明</span><span class="personal-fav-setting-description">关闭后隐藏卡片标题下方的说明文字</span></span>
+          <button class="fl-ios-switch" id="cardDescriptionToggle" type="button" role="switch" aria-checked="true" aria-label="卡片显示说明"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">首页卡片上移动画</span><span class="personal-fav-setting-description">关闭后首页卡片出现时不再上移</span></span>
+          <button class="fl-ios-switch" id="homeCardRevealAnimationToggle" type="button" role="switch" aria-checked="true" aria-label="首页卡片上移动画"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <section class="personal-setting-card personal-fav-card">
+        <div class="personal-fav-setting">
+          <span class="personal-fav-setting-copy"><span class="personal-fav-setting-title">新版图标样式</span><span class="personal-fav-setting-description">关闭后显示原来的 Emoji 图标</span></span>
+          <button class="fl-ios-switch" id="monoIconStyleToggle" type="button" role="switch" aria-checked="true" aria-label="新版图标样式"><span class="fl-ios-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+    </div>
+    <button class="personal-modal-confirm" id="personalModalConfirm" type="button"><span aria-hidden="true">✓</span>确认</button>
+  </div>
+</div>
+
+<!-- 图片放大查看弹窗 -->
+<div class="modal-mask" id="imageViewerMask" style="display:none;z-index:9999;">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="imageViewerTitle" style="max-width:90vw;max-height:90vh;padding:16px;background:var(--bg-card,#fff);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:12px;" onclick="event.stopPropagation()">
+    <div class="image-viewer-modal-header" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+      <span id="imageViewerTitle" style="font-size:14px;font-weight:600;color:var(--text-main);word-break:break-all;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+    </div>
+    <div id="imageViewerContent" style="display:flex;align-items:center;justify-content:center;min-height:200px;max-height:60vh;overflow:auto;background:#fff;border-radius:12px;padding:16px;width:100%;">
+      <img id="imageViewerImg" style="max-width:100%;max-height:55vh;object-fit:contain;" alt="放大查看">
+    </div>
+    <div class="image-viewer-actions">
+      <button id="imageViewerCancel" class="common-btn fl-cancel-action-button" type="button" onclick="closeImageViewer()">取消</button>
+      <button id="imageViewerDownload" class="common-btn" type="button">下载</button>
+    </div>
+  </div>
+</div>
+
+<!-- 神秘代码弹窗 -->
+<div class="modal-mask" id="codeModalMask">
+  <div class="modal-box" style="width:340px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+      <h4 style="margin:0;">🔑 神秘代码</h4>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">输入神秘代码兑换奖励～</p>
+    <input type="text" id="codeInput" placeholder="请输入神秘代码" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--border-color);color:var(--text-primary);font-size:16px;box-sizing:border-box;margin-bottom:14px;">
+    <div style="display:flex;gap:10px;margin-top:13px;">
+      <button class="common-btn" type="button" onclick="closeCodeModal()" style="flex:1;min-width:0;margin:0;">取消</button>
+      <button class="common-btn btn-primary code-redeem-btn" type="button" onclick="redeemCode()" style="flex:1;min-width:0;margin:0;">✨ 兑换</button>
+    </div>
+  </div>
+</div>
+
+<!-- 枫铃主站跳转确认弹窗 -->
+<div class="modal-mask" id="flMainSiteConfirmMask" style="display:none;">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="flMainSiteConfirmTitle" style="max-width:380px;width:calc(100% - 40px);min-width:0;box-sizing:border-box;">
+    <h4 id="flMainSiteConfirmTitle">🏠 前往枫铃主站</h4>
+    <p style="margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7;">点击确认将前往枫铃主站fengling.co</p>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="common-btn" type="button" onclick="flCloseMainSiteConfirmModal()" style="flex:1;margin:0;">取消</button>
+      <button class="common-btn btn-primary" type="button" onclick="flConfirmOpenMainSite()" style="flex:1;margin:0;">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub 开源确认弹窗 -->
+<div class="modal-mask" id="flOpenSourceConfirmMask" style="display:none;">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="flOpenSourceConfirmTitle" style="max-width:380px;width:calc(100% - 40px);min-width:0;box-sizing:border-box;">
+    <h4 id="flOpenSourceConfirmTitle">📄 开源说明</h4>
+    <p style="margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7;">枫铃工具箱代码已经完整在github开源，点击确认将跳转github</p>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="common-btn" type="button" onclick="flCloseSourceConfirmModal()" style="flex:1;margin:0;">取消</button>
+      <button class="common-btn btn-primary" type="button" onclick="flConfirmOpenSource()" style="flex:1;margin:0;">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 更新网页确认弹窗 -->
+<div class="modal-mask" id="flRefreshConfirmMask" style="display:none;z-index:10006;">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="flRefreshConfirmTitle" style="max-width:380px;width:calc(100% - 40px);min-width:0;box-sizing:border-box;">
+    <h4 id="flRefreshConfirmTitle">🔄 更新网页</h4>
+    <p style="margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7;">确定要重新加载网页吗？</p>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="common-btn" type="button" onclick="flCloseRefreshConfirmModal()" style="flex:1;margin:0;">取消</button>
+      <button class="common-btn btn-primary" type="button" onclick="flConfirmRefreshSite()" style="flex:1;margin:0;">确认更新</button>
+    </div>
+  </div>
+</div>
+
+<!-- 收藏夹弹窗 -->
+<div class="modal-mask" id="favModalMask">
+  <div class="modal-box fav-modal-box">
+    <div class="fav-modal-header" id="favListViewHeader">
+      <h4>⭐ 我的收藏</h4>
+      <div class="fav-header-actions">
+        <button class="fav-add-btn" onclick="openFavPicker()">＋ 添加</button>
+        <button class="fav-view-all" id="favViewAllBtn" type="button" onclick="openFavoritesPage()">查看全部收藏 ›</button>
+      </div>
+    </div>
+    <div class="fav-modal-header" id="favPickViewHeader" style="display:none;">
+      <h4 style="font-size:15px;">✏️ 选择工具</h4>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="fav-view-all" onclick="closeFavPicker()">← 返回</button>
+      </div>
+    </div>
+    <div class="fav-modal-scroll">
+      <div class="fav-list" id="favModalList"></div>
+      <div class="fav-picker" id="favPickerList" style="display:none;"></div>
+    </div>
+    <button class="personal-modal-confirm" id="favModalConfirm" type="button" onclick="handleFavModalFooterAction()"><span aria-hidden="true">✓</span><span id="favModalConfirmText">确认</span></button>
+  </div>
+</div>
+
+<main class="wrap">
+<section class="card">
+  <!-- 首页 -->
+  <div class="page-home">
+    <div class="sticky-nav home-sticky-nav">
+      <div class="tool-header" style="justify-content:space-between;text-align:left;padding-left:16px;padding-right:16px;position:relative;box-sizing:border-box;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
+        <div id="homeBrandTitle" style="flex-shrink:1;min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <span style="font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1;display:block;text-align:left;background:linear-gradient(135deg,var(--primary),var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">枫铃工具箱</span>
+          <span id="homeClock" style="display:none;font-size:11px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums;text-align:left;margin-top:2px;white-space:normal;overflow:visible;max-width:100%;line-height:1.15;">--:--:--</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          
+          <button id="homeFavoritesBtn" class="back-btn" onclick="openFavorites()" style="padding:5px 10px;font-size:12px;min-height:32px;font-weight:600;">★ 收藏</button>
+          <button id="homeAccountBtn" class="back-btn" onclick="flOpenAccountFeature()" style="padding:5px 10px;font-size:12px;min-height:32px;font-weight:600;">👤 账号</button>
+        </div>
+      </div>
+      <div class="breadcrumb" style="display:none;"><span class="current">占位</span></div>
+    </div>
+    <!-- 全局搜索框 -->
+    <div class="search-wrap">
+      <!-- 隐藏假输入框，欺骗浏览器自动填充，防止账号密码填到搜索框 -->
+      <input type="text" name="fakeusernameremembered" style="display:none;" tabindex="-1" autocomplete="username">
+      <input type="password" name="fakepasswordremembered" style="display:none;" tabindex="-1" autocomplete="new-password">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="globalSearch" name="toolSearch" placeholder="搜索工具" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button class="search-clear" id="searchClear" style="display:none;">✕</button>
+      </div>
+      <div class="search-results" id="searchResults" style="display:none;"></div>
+    </div>
+    <div class="home-top-bar">
+      <button class="btn-personal" id="openModalBtn">🎨 个性化</button>
+      <button class="btn-personal" onclick="openPage('chestHome')">🧰 百宝箱</button>
+      <button class="btn-personal" onclick="openPage('introPage')">📖 说明</button>
+      
+      <button class="btn-personal" id="flAboutBtn" type="button" onclick="flOpenAboutModalAtTop()">ℹ️ 关于本站</button>
+      <button class="btn-personal" type="button" onclick="flOpenMainSiteConfirmModal()">🏠 主站</button>
+      <button class="btn-personal" type="button" onclick="flOpenSourceConfirmModal()">📄 开源</button>
+    </div>
+    <div class="home-notice">
+      <div class="notice-title">📢 公告</div>
+      <div class="notice-content">
+        <p>欢迎使用我的工具箱</p>
+        <p>最新版本工具箱由于添加了大量css之类的动画，对部分老旧内核浏览器兼容性不佳，建议使用谷歌Chrome浏览器或者Edge这两个全球公认最好用的浏览器访问，用着不烧心</p>
+      </div>
+    </div>
+    <div class="home-buttons">
+      <div class="home-btn" onclick="openPage('qrcode')">
+        <div class="icon">📷</div>
+        <div class="title">二维码生成</div>
+        <div class="desc">支持Logo、PNG/SVG下载、本地历史</div>
+      </div>
+      <div class="home-btn" onclick="openPage('barcode')">
+        <div class="icon">📊</div>
+        <div class="title">条形码生成</div>
+        <div class="desc">支持多种格式、自定义颜色、PNG下载</div>
+      </div>
+      <div class="home-btn" onclick="openPage('currency')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">💱</div>
+        <div class="title">汇率换算</div>
+        <div class="desc">实时汇率，支持30+主流货币</div>
+      </div>
+      <div class="home-btn" onclick="openPage('iplookup')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🌐</div>
+        <div class="title">IP 查询</div>
+        <div class="desc">查询当前IP归属地、运营商</div>
+      </div>
+      <div class="home-btn" onclick="openPage('dnsquery')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🔍</div>
+        <div class="title">查询服务器IP</div>
+        <div class="desc">查询网站域名IP、DNS记录</div>
+      </div>
+      <div class="home-btn" onclick="openPage('domaincheck')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🌐</div>
+        <div class="title">域名注册查询</div>
+        <div class="desc">查询域名是否已被注册</div>
+      </div>
+      <div class="home-btn" onclick="openPage('weather')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🌤️</div>
+        <div class="title">天气查询</div>
+        <div class="desc">查询城市实时天气、温度</div>
+      </div>
+      <div class="home-btn" onclick="openPage('translate')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🌍</div>
+        <div class="title">在线翻译</div>
+        <div class="desc">多语言互译，支持中英日韩等</div>
+      </div>
+      <div class="home-btn" onclick="openPage('daycalc')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">📅</div>
+        <div class="title">天数计算</div>
+        <div class="desc">计算两个日期相差天数</div>
+      </div>
+      <div class="home-btn" onclick="openPage('sitecheck')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🔍</div>
+        <div class="title">网站状态检测</div>
+        <div class="desc">检测网站是否在线及响应速度</div>
+      </div>
+      <div class="home-btn" onclick="openPage('oilprice');initOilProvinceSelect();">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">⛽</div>
+        <div class="title">油价查询</div>
+        <div class="desc">查询全国各省市今日油价</div>
+      </div>
+      <div class="home-btn" onclick="openPage('videoparse')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🎬</div>
+        <div class="title">短视频去水印</div>
+        <div class="desc">抖音/快手/小红书无水印下载</div>
+      </div>
+      <div class="home-btn" onclick="openPage('imghost')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">🖼️</div>
+        <div class="title">图床上传</div>
+        <div class="desc">免费图床，一键生成外链</div>
+      </div>
+      <div class="home-btn" onclick="openPage('aes')">
+        <div class="icon">🔐</div>
+        <div class="title">AES加密</div>
+        <div class="desc">AES加密解密，支持128/256位</div>
+      </div>
+      <div class="home-btn" onclick="openPage('totp')">
+        <div class="icon">🛡️</div>
+        <div class="title">2FA验证器</div>
+        <div class="desc">临时实时生成，也可保存账户到本地</div>
+      </div>
+      <div class="home-btn" onclick="openPage('downloadAssist')">
+        <span style="position:absolute;top:8px;left:10px;font-size:11px;color:var(--primary);opacity:0.6;">🌐︎</span>
+        <div class="icon">⬇️</div>
+        <div class="title">下载加速辅助</div>
+        <div class="desc">输入下载直链并交由浏览器处理</div>
+      </div>
+      <div class="home-btn" onclick="openPage('imageTool')">
+        <div class="icon">🖼️</div>
+        <div class="title">图片处理</div>
+        <div class="desc">压缩、格式转换、批量调整尺寸</div>
+      </div>
+      <div class="home-btn" onclick="openPage('imageIco')">
+        <div class="icon">🎨</div>
+        <div class="title">图片转 ICO</div>
+        <div class="desc">本地生成多尺寸 ICO 图标</div>
+      </div>
+      <div class="home-btn" onclick="openPage('batchRename')">
+        <div class="icon">🗂️</div>
+        <div class="title">文件批量命名</div>
+        <div class="desc">批量重命名并导出 ZIP</div>
+      </div>
+      <div class="home-btn" onclick="openPage('audioConvert')">
+        <div class="icon">🎶</div>
+        <div class="title">音频转换</div>
+        <div class="desc">本地提取 NCM / KWM / MGG / MFLAC / KGG</div>
+      </div>      <div class="home-btn" onclick="openPage('videoaudio')">
+        <div class="icon">🎵</div>
+        <div class="title">视频提取音频</div>
+        <div class="desc">从视频中提取音轨导出WAV</div>
+      </div>
+      <div class="home-btn" onclick="openPage('qq')">
+        <div class="icon">👤</div>
+        <div class="title">QQ快捷工具</div>
+        <div class="desc">打开QQ资料卡、发起聊天</div>
+      </div>
+      <div class="home-btn" onclick="openPage('qqgroup')">
+        <div class="icon">👥</div>
+        <div class="title">QQ群快捷工具</div>
+        <div class="desc">唤起QQ群卡片、复制群协议</div>
+      </div>
+      <div class="home-btn" onclick="openPage('textutil')">
+        <div class="icon">📝</div>
+        <div class="title">文本处理</div>
+        <div class="desc">大小写、去空格、编码解码</div>
+      </div>
+      <div class="home-btn" onclick="openPage('random')">
+        <div class="icon">🎲</div>
+        <div class="title">随机数生成</div>
+        <div class="desc">生成指定范围随机整数</div>
+      </div>
+      <div class="home-btn" onclick="openPage('base64')">
+        <div class="icon">🔐</div>
+        <div class="title">Base64编解码</div>
+        <div class="desc">文本Base64编码解码</div>
+      </div>
+      <div class="home-btn" onclick="openPage('passwordPage')">
+        <div class="icon">🔑</div>
+        <div class="title">密码生成器</div>
+        <div class="desc">可配置强度随机密码</div>
+      </div>
+      <div class="home-btn" onclick="openPage('bmiPage')">
+        <div class="icon">⚖️</div>
+        <div class="title">体重计算器</div>
+        <div class="desc">BMI分级建议+状态记忆</div>
+      </div>
+      <div class="home-btn" onclick="openPage('morsePage')">
+        <div class="icon">📡</div>
+        <div class="title">摩斯密码</div>
+        <div class="desc">文本↔摩斯密码互转</div>
+      </div>
+      <div class="home-btn" onclick="openPage('numgen')">
+        <div class="icon">🔢</div>
+        <div class="title">数字文本生成</div>
+        <div class="desc">序列/前缀后缀/补零/打乱</div>
+      </div>
+      <div class="home-btn" onclick="openPage('pwcheck')">
+        <div class="icon">🛡️</div>
+        <div class="title">密码强度检测</div>
+        <div class="desc">实时评分+熵值+改进建议</div>
+      </div>
+      <div class="home-btn" onclick="openPage('unitConverter')">
+        <div class="icon">📐</div>
+        <div class="title">单位换算器</div>
+        <div class="desc">长度、温度、数据存储等54类</div>
+      </div>
+      <div class="home-btn" onclick="openPage('agePage')">
+        <div class="icon">🎂</div>
+        <div class="title">年龄计算器</div>
+        <div class="desc">精确到天的年龄计算</div>
+      </div>
+      <div class="home-btn" onclick="openPage('relativePage')">
+        <div class="icon">👨‍👩‍👧</div>
+        <div class="title">亲戚称呼计算器</div>
+        <div class="desc">过年叫人不尴尬</div>
+      </div>
+      <div class="home-btn" onclick="openPage('avatarMaker')">
+        <div class="icon">🇨🇳</div>
+        <div class="title">国庆头像生成</div>
+        <div class="desc">上传头像一键生成国庆装饰</div>
+      </div>
+      <div class="home-btn" onclick="openPage('caesarPage')">
+        <div class="icon">🔏</div>
+        <div class="title">凯撒密码</div>
+        <div class="desc">文本加密解密</div>
+      </div>
+      <div class="home-btn" onclick="openPage('hexconvert')">
+        <div class="icon">🔢</div>
+        <div class="title">进制转换</div>
+        <div class="desc">2/8/10/16进制互转</div>
+      </div>
+      <div class="home-btn" onclick="openPage('uuidgen')">
+        <div class="icon">🆔</div>
+        <div class="title">UUID生成</div>
+        <div class="desc">批量生成UUID v4</div>
+      </div>
+      <div class="home-btn" onclick="openPage('jsonfmt')">
+        <div class="icon">📋</div>
+        <div class="title">JSON格式化</div>
+        <div class="desc">JSON美化/压缩/校验</div>
+      </div>
+      <div class="home-btn" onclick="openPage('timestamp')">
+        <div class="icon">⏱️</div>
+        <div class="title">时间戳转换</div>
+        <div class="desc">时间 ↔ 时间戳互转</div>
+      </div>
+      <div class="home-btn" onclick="openPage('anniversaryPage')">
+        <div class="icon">📅</div>
+        <div class="title">纪念日倒计时</div>
+        <div class="desc">添加纪念日本地保存</div>
+      </div>
+      <div class="home-btn" onclick="openPage('ovulationPage')">
+        <div class="icon">🌸</div>
+        <div class="title">排卵期计算器</div>
+        <div class="desc">排卵期安全期测算</div>
+      </div>
+      <div class="home-btn" onclick="openPage('rollCallPage')">
+        <div class="icon">📢</div>
+        <div class="title">随机点名</div>
+        <div class="desc">输入名单随机抽取</div>
+      </div>
+      <div class="home-btn" onclick="openPage('groupPage')">
+        <div class="icon">👥</div>
+        <div class="title">随机分组</div>
+        <div class="desc">名单自动随机分组</div>
+      </div>
+      <div class="home-btn" onclick="openPage('reverseTextPage')">
+        <div class="icon">🔄</div>
+        <div class="title">文字反转</div>
+        <div class="desc">文字倒序/反转输出</div>
+      </div>
+      <div class="home-btn" onclick="openPage('purine')">
+        <div class="icon">🥗</div>
+        <div class="title">食物嘌呤查询</div>
+        <div class="desc">查询食物嘌呤，估算每日摄入</div>
+      </div>
+      <div class="home-btn" onclick="openPage('caloriePage')">
+        <div class="icon">🔥</div>
+        <div class="title">卡路里计算器</div>
+        <div class="desc">每日所需热量计算</div>
+      </div>
+      <div class="home-btn" onclick="openPage('refreshrate')">
+        <div class="icon">📺</div>
+        <div class="title">刷新率测试</div>
+        <div class="desc">检测屏幕实际刷新率</div>
+      </div>
+      <div class="home-btn" onclick="openPage('videoGif')"><div class="icon">🎬</div><div class="title">视频转 GIF</div><div class="desc">截取片段制作动图</div></div>
+      <div class="home-btn" onclick="openPage('netSpeed')"><div class="icon">🚀</div><div class="title">网络测速</div><div class="desc">测量当前网络下载速度</div></div>
+      <div class="home-btn" onclick="openPage('screenRecord')"><div class="icon">📺</div><div class="title">屏幕录制</div><div class="desc">录制屏幕并保存视频</div></div>
+    </div>
+      <div class="home-footer">枫铃2026 Toolbox © 2026</div>
+
+  </div>
+
+  <!-- ==========百宝箱列表首页页面========== -->
+  <div id="toolPagesRoot"></div>
+
+  <div id="encScanTmpBox" style="display:none;"></div>
+  
+</section>
+
+
+
+</main>
+    <nav class="home-category-dock home-main-category-dock" hidden aria-label="首页工具分类">
+      <div id="homeCategoryDock" class="fl-segmented-control" role="group" aria-label="筛选工具">
+        <span class="fl-segmented-thumb" aria-hidden="true"></span>
+        <button type="button" class="fl-segmented-option is-active active" data-value="all" aria-pressed="true"><span class="home-dock-label"><svg class="home-dock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg><span class="home-dock-text">全部</span></span></button>
+        <button type="button" class="fl-segmented-option" data-value="network" aria-pressed="false"><span class="home-dock-label"><svg class="home-dock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="home-dock-text">网络</span></span></button>
+        <button type="button" class="fl-segmented-option" data-value="text" aria-pressed="false"><span class="home-dock-label"><svg class="home-dock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 18 5-12 5 12M5 14h6M16 9l3-2v11M16 18h6"/></svg><span class="home-dock-text">文字与数字</span></span></button>
+        <button type="button" class="fl-segmented-option" data-value="life" aria-pressed="false"><span class="home-dock-label"><svg class="home-dock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="home-dock-text">生活</span></span></button>
+      </div>
+    </nav>
+
+<script src="./js/home-ios-file-save.js?v=20261104-direct-share-v1"></script>
+<script src="./js/home-range-control.js?v=20261025-touch-thumb-only"></script>
+<script src="./js/home-core.js?v=20261031-image-tool-v1"></script>
+  <script src="./js/home-ui-core.js?v=20261027-breadcrumb-after-expand"></script>
+<script src="./js/home-about-entry.js"></script>
+<script src="./js/home.js?v=20261110-image-ico-v1"></script>
+<script src="./js/home-10-收藏夹功能.js?v=20261110-remove-device-check-v1"></script>
+<script src="./js/home-11-弹窗逻辑.js?v=20261029-card-reveal-toggle-v2"></script>
+<script src="./js/home-12-主题色.js"></script>
+<script src="./js/home-13-背景流动.js?v=20261024-no-drag-bounce"></script>
+<script src="./js/home-14-节日弹窗系统（API驱动）.js"></script>
+<script src="./js/home-37-新增工具：通用复制辅助.js"></script>
+<script src="./js/home-39-全局搜索.js?v=20261110-image-ico-v1"></script>
+  <script src="./js/home-40-音效系统.js?v=20261024-settings-fold"></script>
+<script src="./js/home-41-节日主题（粒子效果）.js?v=20261023-particle-toggle"></script>
+<script src="./js/home-42-页面动画切换.js"></script>
+<script src="./js/home-45-卡片渐入动画.js?v=20261029-reveal-once"></script>
+<script src="./js/home-route-loader.js?v=20261110-image-ico-v1"></script>
+
+<template id="flAccountModalsMount"></template>
+
+<!-- ==================== 节日弹窗 ==================== -->
+<div class="modal-mask" id="festivalPopupMask" style="display:none;z-index:10004;">
+  <div class="modal-box" id="festivalPopupBox" style="width:92vw;max-width:360px;padding:28px 22px;text-align:center;">
+    <button class="modal-close-btn" type="button" aria-label="关闭节日提醒" onclick="closeFestivalPopup()" style="position:absolute;top:12px;right:12px;">✕</button>
+    <div id="festivalPopupEmoji" style="font-size:52px;margin-bottom:12px;">🎉</div>
+    <h3 id="festivalPopupTitle" style="margin:0 0 10px;font-size:20px;color:var(--text-main);">节日快乐</h3>
+    <p id="festivalPopupDesc" style="margin:0 0 20px;font-size:14px;color:var(--text-secondary);line-height:1.7;"></p>
+    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:14px;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
+        <input type="checkbox" id="festivalPopupDontShowToday" style="width:16px;height:16px;cursor:pointer;"> 今日不再弹窗节日提醒
+      </label>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="common-btn" id="festivalPopupActionBtn" style="width:100%;height:42px;font-size:14px;font-weight:600;background:var(--primary);color:#fff;">去庆祝</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 关于弹窗 ==================== -->
+<div class="modal-mask" id="flAboutModal" style="display:none;z-index:10003;">
+  <div class="modal-box fl-about-modal-box" role="dialog" aria-modal="true" aria-labelledby="flAboutModalTitle" style="width:92vw;max-width:380px;max-height:70vh;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+    <div class="fl-about-modal-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <h3 id="flAboutModalTitle" style="margin:0;font-size:18px;">ℹ️ 关于本站</h3>
+      </div>
+    </div>
+    <div class="fl-about-modal-scroll">
+    <div style="font-size:14px;line-height:1.8;color:var(--text-main);">
+      <p style="margin:0 0 10px;">网站于 <b>2026年8月31日晚上8点</b> 建立。</p>
+      <p style="margin:0 0 10px;">作者出生于 2011 年，目前是初中生，使用 AI 制作了该网站。</p>
+      <p style="margin:0 0 10px;">网站服务器位于美国，国内访问有时候会很慢。</p>
+      <p style="margin:0 0 10px;">如有建议或 Bug，可发送邮件至 <a href="mailto:3817304344@qq.com" style="color:var(--primary);">3817304344@qq.com</a> 或 <a href="mailto:fengling1314ovo@hotmail.com" style="color:var(--primary);">fengling1314ovo@hotmail.com</a></p>
+      <p style="margin:0;color:var(--primary);font-weight:600;">非常感谢你的支持，我们会持续增加新功能。</p>
+      <p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--text-secondary);">浏览器兼容性说明：本网站有大量 CSS 动画和视觉效果。部分浏览器渲染动画时可能出现闪烁或动画丢失，这可能是浏览器内核版本较低或不支持该类 CSS 动画导致的。建议使用谷歌 Chrome 浏览器或微软 Edge 浏览器访问。</p>
+    </div>
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-color);text-align:center;">
+      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">本站已运行</div>
+      <div id="flRunDays" style="font-size:32px;font-weight:700;color:var(--primary);">计算中...</div>
+      <div style="font-size:12px;color:var(--text-secondary);">天</div>
+    </div>
+    <button onclick="flCloseAboutModal();openPage('introPage')" style="width:100%;margin-top:16px;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      📋 查看更新日志
+    </button>
+    <button type="button" onclick="flOpenRefreshConfirmModal()" title="更新网页" style="width:100%;margin-top:14px;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      🔄 更新网页
+    </button>
+    <button type="button" onclick="flOpenJsResourcesPage()" title="下载JS资源" style="width:100%;margin-top:10px;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      📥 下载JS资源
+    </button>
+    <button type="button" id="flAuthorQQButton" onclick="flOpenAuthorQQModal()" title="作者QQ" style="width:100%;margin-top:10px;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+      👤 作者QQ
+    </button>
+    <div style="margin-top:10px;font-size:12px;color:var(--text-secondary);text-align:center;">目前版本为枫铃工具箱26.11.7©️</div>
+    </div>
+    <button class="personal-modal-confirm" id="flAboutModalConfirm" type="button" onclick="flCloseAboutModal()"><span aria-hidden="true">✓</span>确认</button>
+  </div>
+</div>
+<div class="modal-mask" id="flAuthorQQModal" style="display:none;z-index:10006;overscroll-behavior:contain;">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="flAuthorQQTitle" style="width:92vw;max-width:360px;min-width:0;padding:22px 22px 82px;box-sizing:border-box;overscroll-behavior:contain;">
+    <h4 id="flAuthorQQTitle" style="margin:0 0 14px;font-size:18px;">作者 QQ</h4>
+    <p style="margin:0;font-size:15px;line-height:1.8;color:var(--text-secondary);">作者 QQ 为：<a href="mqq://card/show_pslcard?src_type=internal&amp;version=1&amp;uin=3817304344&amp;card_type=person&amp;source=sharecard" title="打开作者QQ资料卡" style="color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px;">3817304344</a><br>感谢你的支持！</p>
+    <button type="button" id="flAuthorQQConfirm" class="personal-modal-confirm"><span aria-hidden="true">✓</span>确认</button>
+  </div>
+</div>
+<script src="./js/home-author-qq-modal.js"></script>
+<script src="./js/home-account-entry.js?v=20261026-account-markup"></script>
+<script src="./js/home-modal-common.js?v=20261104-cancel-material-reuse-v1"></script>
+<script src="./js/home-input-modal.js?v=20261105-input-modal-no-autofocus-v1"></script>
+<script src="./js/home-dock-lens.js?v=20261109-mobile-text-magnify-v1"></script>
+<script src="./js/home-dock-liquid-motion.js?v=20261110-dock-landed-v4"></script>
+<script src="./js/home-segmented-control.js?v=20261109-desktop-narrow-v1"></script>
+<script src="./js/site-segmented-liquid.js?v=20261109-purine-hot-docks-v1"></script>
+<script src="./js/home-category-dock.js?v=20261110-dock-landed-v3"></script>
+<script src="./js/chest-category-dock.js?v=20261109-game-icon-v1"></script>
+<script src="./js/hot-category-dock.js?v=20261109-purine-hot-docks-v1"></script>
+<script src="./js/site-mono-icons.js?v=20261103-quick-qr-icons-v1"></script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
